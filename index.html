@@ -17,10 +17,11 @@
 <nav><div class="l mono"><a class="t" href="#warum">Warum Pilates</a><a class="t" href="#buchen">Angebot</a><a class="t" href="#ueber">Über mich</a><a class="t" href="#zertifikate">Zertifikate</a></div><a class="mid" id="logo" href="#top">Anastasija</a><div class="r mono"><a class="t" href="#atem">Atmen</a><a class="t" href="gaestebuch/">Gästebuch</a><a class="btn" href="#anfrage">Anfrage</a></div></nav>
 
 <header class="hero" id="top">
-  <div class="arc" data-d="-14"></div>
-  <div class="arch ph" data-d="10"><img src="img/hero.jpg?v=2" alt="Frau in cremefarbener Sportkleidung sitzt entspannt auf hellem Boden"></div>
-  <div class="tag"><div class="mono" style="margin-bottom:14px;opacity:.75">Pilates · Stuttgart und Umgebung</div><h1>Atmen. Aufrichten. Die Mitte spüren.</h1><a class="btn l" href="#anfrage">Anfrage senden</a></div>
-  <div class="wm">Anastasija</div>
+  <div class="hl">
+    <div class="tag"><div class="mono" style="margin-bottom:14px;opacity:.75">Pilates · Stuttgart und Umgebung</div><h1>Atmen. Aufrichten. Die Mitte spüren.</h1><a class="btn l" href="#anfrage">Anfrage senden</a></div>
+    <div class="wm">Anastasija</div>
+  </div>
+  <div class="hr ph"><img src="img/vorhang.jpg?v=3" alt="Leinenvorhang in warmem Licht"></div>
 </header>
 <div class="bar mono"><span>Mattenpilates für Gyms, Firmen und Events</span><span>Stuttgart und Umgebung</span></div>
 
@@ -35,15 +36,15 @@
     <div class="rev"><span class="mono">04</span><h3>Ein Gegenpol</h3><p>Zu Hanteln, Laufband und Schreibtisch.</p></div>
   </div>
   <div class="photos">
-    <div class="ph rev"><img src="img/boegen.jpg?v=2" alt="Helle Rundbögen in einem cremefarbenen Gang" loading="lazy"></div>
-    <div class="ph rev"><img src="img/detail.jpg?v=2" alt="Beine in mauvefarbener Leggings auf der Matte" loading="lazy"></div>
-    <div class="ph rev"><img src="img/lampe.jpg?v=2" alt="Runde Papierlampe in warmem Licht vor dunkelrotem Grund" loading="lazy"></div>
+    <div class="ph rev"><img src="img/boegen.jpg?v=3" alt="Helle Rundbögen in einem cremefarbenen Gang" loading="lazy"></div>
+    <div class="ph rev"><img src="img/detail.jpg?v=3" alt="Beine in mauvefarbener Leggings auf der Matte" loading="lazy"></div>
+    <div class="ph rev"><img src="img/vase.jpg?v=3" alt="Getrocknete Gräser in einer hellen Vase vor cremefarbener Wand" loading="lazy"></div>
   </div>
 </div></section>
 
 <div class="duo">
-  <figure class="ph" style="margin:0"><img src="img/rouge.jpg?v=2" alt="Frau in mauvefarbener Sportkleidung streckt die Arme vor dunkelrotem Grund" loading="lazy"><figcaption class="mono">Atmen. Aufrichten.</figcaption></figure>
-  <figure class="ph" style="margin:0"><img src="img/matte.jpg?v=2" alt="Cremefarbene Matte, zusammengerollt unter dem Arm" loading="lazy"><figcaption class="mono">Eine Matte pro Person</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="img/rouge.jpg?v=3" alt="Frau in mauvefarbener Sportkleidung streckt die Arme vor dunkelrotem Grund" loading="lazy"><figcaption class="mono">Atmen. Aufrichten.</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="img/matte.jpg?v=3" alt="Cremefarbene Matte, zusammengerollt unter dem Arm" loading="lazy"><figcaption class="mono">Eine Matte pro Person</figcaption></figure>
 </div>
 
 <section id="buchen" style="background:var(--stein)"><div class="wrap">
@@ -77,7 +78,7 @@
 </div></section>
 
 <section id="ueber"><div class="wrap split">
-  <div class="ph rev" data-d="0"><img src="img/ueber.jpg?v=2" alt="Hände und Ärmel eines puderfarbenen Pullovers" loading="lazy"></div>
+  <div class="ph rev"><img src="img/ueber.jpg?v=3" alt="Hände und Ärmel eines puderfarbenen Pullovers" loading="lazy"></div>
   <div class="rev">
     <div class="mono">05 · Über mich</div>
     <h2>Ich bin <em class="name">Anastasija.</em></h2>
@@ -122,9 +123,7 @@
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)};
-// parallax
-addEventListener('mousemove',e=>{idle();
- const h=$('.hero'),b=h.getBoundingClientRect();if(b.bottom>0){const dx=(e.clientX-innerWidth/2)/innerWidth,dy=(e.clientY-innerHeight/2)/innerHeight;$$('[data-d]',h).forEach(el=>{const d=+el.dataset.d;el.style.transform=`translate(${dx*d*2}px,${dy*d*2}px)`})}});
+addEventListener('mousemove',()=>idle());
 // spine + reveal
 const sp=$('#spine');for(let i=0;i<16;i++)sp.append(document.createElement('i'));
 const upd=()=>{const p=scrollY/(document.body.scrollHeight-innerHeight||1),n=Math.round(p*16);$$('#spine i').forEach((v,i)=>v.classList.toggle('on',i<n||i===0))};addEventListener('scroll',upd);upd();

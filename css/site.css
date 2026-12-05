@@ -40,16 +40,16 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .photos .ph:nth-child(3){aspect-ratio:3/2}
 @media(max-width:800px){.photos{grid-template-columns:1fr 1fr}.photos .ph:nth-child(3){grid-column:1/-1}}
 .ph span{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--leinen);text-align:center;width:84%;transition:opacity .2s}
-/* hero */
-.hero{position:relative;height:100vh;min-height:620px;background:var(--rouge);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-top:70px}
-.hero .arch{position:absolute;right:9%;top:13%;bottom:0;width:min(42%,480px);border-radius:var(--arch);transition:transform .2s}
-.hero .arc{position:absolute;left:6%;top:16%;width:min(26%,290px);aspect-ratio:1/1.5;border:1px solid rgba(244,240,234,.35);border-radius:var(--arch);transition:transform .2s}
-.hero .wm{position:relative;font-family:'Mrs Saint Delafield';font-size:clamp(110px,24vw,340px);line-height:.72;color:var(--leinen);text-shadow:0 -1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.45);white-space:nowrap;pointer-events:none}
-.hero .tag{position:absolute;left:6%;bottom:36%;color:var(--leinen);max-width:340px;z-index:2}
+/* hero: Rouge links mit Name, Foto rechts, keine Bewegung */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;height:100vh;min-height:640px;padding-top:70px;background:var(--rouge)}
+.hero .hl{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:9vh 5vw 5vh;color:var(--leinen);min-width:0}
+.hero .tag{max-width:360px}
 .hero .tag h1{font-size:clamp(22px,2.6vw,32px);margin-bottom:22px}
+.hero .wm{font-family:'Mrs Saint Delafield';font-size:min(12.5vw,230px);line-height:1;padding:.12em .14em 0;margin:0 -.14em;color:var(--leinen);white-space:nowrap}
+.hero .hr{height:100%}
 .hero.wave .wm{animation:wv 1.6s ease-in-out infinite}
 @keyframes wv{50%{transform:translateY(-14px) rotate(-1.5deg)}}
-@media(max-width:800px){.hero .arch{right:4%;width:56%}.hero .tag{bottom:44%}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;height:auto}.hero .hl{min-height:72vh;gap:40px}.hero .wm{font-size:25vw}.hero .hr{height:60vh}}
 .bar{padding:14px 32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 /* benefits */
 .four{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:40px}
