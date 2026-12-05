@@ -45,7 +45,7 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .hero .hl{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:9vh 5vw 5vh;color:var(--leinen);min-width:0}
 .hero .tag{max-width:360px}
 .hero .tag h1{font-size:clamp(22px,2.6vw,32px);margin-bottom:22px}
-.hero .wm{font-family:'Mrs Saint Delafield';font-size:min(10.5vw,200px);line-height:1;padding:.12em .14em 0;margin:0 -.14em;color:var(--leinen);white-space:nowrap}
+.hero .wm{font-family:'Mrs Saint Delafield';font-size:min(11.8vw,220px);line-height:1;padding:.12em .14em 0;margin:0 -.14em;color:var(--leinen);white-space:nowrap}
 .hero .hr{position:relative;min-height:0}.hero .hr img{position:absolute;inset:0}
 .hero.wave .wm{animation:wv 1.6s ease-in-out infinite}
 @keyframes wv{50%{transform:translateY(-14px) rotate(-1.5deg)}}
