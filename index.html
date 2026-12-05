@@ -51,9 +51,9 @@
   <h2>Eine Matte pro Person. <em>Mehr nicht.</em></h2>
   <p class="in">Kein Aufbau, keine Geräte. Die Gruppe kommt an, atmet aus und bewegt sich.</p>
   <div class="cols">
-    <div class="rev"><h3>Gyms</h3><p>Feste Kurse oder Vertretung. Verlässlich vorbereitet, im Takt eures Plans.</p><a href="#anfrage">Anfragen</a></div>
-    <div class="rev"><h3>Firmen</h3><p>Zwanzig Minuten oder eine Stunde, im Raum oder im Garten, zwischen zwei Terminen.</p><a href="#anfrage">Anfragen</a></div>
-    <div class="rev"><h3>Events</h3><p>Ein ruhiger Moment mitten im Programm, der nicht laut ist und trotzdem bleibt.</p><a href="#anfrage">Anfragen</a></div>
+    <div class="rev"><h3>Gyms</h3><p>Feste Kurse oder Vertretung. Verlässlich vorbereitet, im Takt eures Plans.</p><a href="#anfrage" data-typ="Gym">Anfragen</a></div>
+    <div class="rev"><h3>Firmen</h3><p>Zwanzig Minuten oder eine Stunde, im Raum oder im Garten, zwischen zwei Terminen.</p><a href="#anfrage" data-typ="Firma">Anfragen</a></div>
+    <div class="rev"><h3>Events</h3><p>Ein ruhiger Moment mitten im Programm, der nicht laut ist und trotzdem bleibt.</p><a href="#anfrage" data-typ="Event">Anfragen</a></div>
   </div>
   <div class="steps rev">
     <div class="step"><span class="mono">01</span><h4>Anfrage</h4><p>Kurz schreiben, was ihr plant und wann.</p></div>
@@ -140,6 +140,8 @@ function step(i){if(!bOn)return;if(i>=12){stopB(true);return}
 function toggleB(){if(bOn){stopB(false);return}bOn=true;step(0)}
 bw.addEventListener('click',toggleB);
 bw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleB()}});
+// Anfragen-Links waehlen die passende Option im Formular vor
+document.querySelectorAll('[data-typ]').forEach(l=>l.addEventListener('click',()=>{$('#ca').value=l.dataset.typ;setTimeout(()=>$('#cn').focus({preventScroll:true}),600)}));
 $('#cf').addEventListener('submit',e=>{e.preventDefault();toast('Das Formular ist noch nicht angeschlossen.')});
 // eggs
 function rain(){for(let i=0;i<40;i++){const c=document.createElement('div');c.className='conf';const s=10+Math.random()*40;c.style.cssText+=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),6000)}}
