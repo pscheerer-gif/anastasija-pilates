@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anastasija – Style Guide v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Josefin+Sans:wght@300;400&family=Jost:wght@300;400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens: identisch mit der Website ===== */
+:root{
+  --rouge:#3A0F15;--bordeaux:#5E1A22;--mauve:#9B5D5A;--puder:#E9CFCA;
+  --leinen:#F4F0EA;--stein:#DDD5CB;--salbei:#A8AB8F;
+  --text:#2A0C10;--line:rgba(42,12,16,.25);--field:rgba(42,12,16,.35);
+  --arch:999px 999px 0 0;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;background:var(--leinen);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+h1,h2,h3,h4,.head{font-family:'Josefin Sans',sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.04em;line-height:1.1}
+.script{font-family:'Mrs Saint Delafield',cursive;font-weight:400;line-height:.9;text-transform:none;letter-spacing:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+section{padding:90px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,4.6vw,60px);margin:16px 0 26px}
+h2 em,.head em{font-family:'Mrs Saint Delafield';font-style:normal;text-transform:none;letter-spacing:0;color:var(--mauve);font-size:1.6em;line-height:.5;font-weight:400}
+p.in{max-width:600px;opacity:.85}
+small{font-size:14px;line-height:1.5;display:block}
+.sub{margin-top:54px;margin-bottom:14px;color:var(--bordeaux)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.grid2>div{padding:28px 30px;border-right:1px solid var(--line)}.grid2>div:last-child{border-right:0}
+.grid2 li{margin:0 0 8px 18px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}.grid2>div{border-right:0;border-bottom:1px solid var(--line)}}
+/* nav */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 32px;border-bottom:1px solid var(--line)}
+.nav .mid{font-family:'Mrs Saint Delafield';font-size:46px;line-height:.9}
+.nav .r{justify-self:end;opacity:.75}
+/* buttons */
+.btn{display:inline-block;padding:14px 30px;font:400 12px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:999px;border:1px solid var(--rouge);background:var(--rouge);color:var(--leinen);transition:all .25s;cursor:pointer}
+.btn:hover{background:var(--salbei);border-color:var(--salbei);color:var(--rouge)}
+.btn.o{background:transparent;color:var(--rouge)}.btn.o:hover{background:var(--rouge);border-color:var(--rouge);color:var(--leinen)}
+.btn.l{background:var(--leinen);color:var(--rouge);border-color:var(--leinen)}.btn.l:hover{background:var(--salbei);border-color:var(--salbei)}
+/* hero */
+.hero{position:relative;height:min(70vh,620px);min-height:480px;background:var(--rouge);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.hero .arch{position:absolute;right:9%;top:9%;bottom:0;width:min(42%,460px);border-radius:var(--arch)}
+.hero .arc{position:absolute;left:6%;top:12%;width:min(26%,290px);aspect-ratio:1/1.5;border:1px solid rgba(244,240,234,.35);border-radius:var(--arch)}
+.hero .wm{position:relative;font-family:'Mrs Saint Delafield';font-size:clamp(100px,22vw,300px);line-height:.72;color:var(--leinen);text-shadow:0 -1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.45);white-space:nowrap}
+.hero .tag{position:absolute;left:6%;bottom:38%;color:var(--leinen);max-width:340px;z-index:2}
+.hero .tag h1{font-size:clamp(22px,2.6vw,32px);margin-bottom:22px}
+.bar{padding:14px 32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+/* photo placeholders */
+.ph{position:relative;overflow:hidden;background:linear-gradient(170deg,#C98F87,#8A4A48 55%,#4A141B)}
+.ph.s{background:linear-gradient(170deg,#C5C7AE,#A8AB8F 60%,#6E7258)}
+.ph.p{background:linear-gradient(170deg,#F2DDD8,#D9B0A8 60%,#9B5D5A)}
+.ph span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--leinen);text-align:center;width:84%}
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:34px}
+.sw>div{min-height:220px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.sw>div:last-child{border-right:0}
+.sw .n{font-family:'Josefin Sans';font-weight:300;text-transform:uppercase;letter-spacing:.04em;font-size:22px}
+.sw2{grid-template-columns:repeat(3,1fr);border-top:0;margin-top:0}
+.sw2>div{min-height:150px}
+.ratio{display:flex;height:50px;margin-top:30px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+@media(max-width:800px){.sw,.sw2{grid-template-columns:1fr 1fr}.sw>div{border-bottom:1px solid var(--line)}}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.chip{display:inline-block;width:34px;height:22px;border-radius:999px;border:1px solid var(--line);vertical-align:middle;margin-right:4px}
+/* type */
+.roles{border:1px solid var(--line);margin-top:30px}
+.role{display:grid;grid-template-columns:230px 1fr;gap:30px;padding:26px 30px;border-bottom:1px solid var(--line);align-items:baseline}
+.role:last-child{border-bottom:0}
+.role .mono{opacity:.75;line-height:1.6}
+@media(max-width:800px){.role{grid-template-columns:1fr;gap:8px}}
+/* shapes */
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:34px;align-items:end}
+.shapes .ph{aspect-ratio:3/4}
+.shapes .a{border-radius:var(--arch)}
+.shapes .b{aspect-ratio:1/1;border-radius:50%}
+.shapes .d{aspect-ratio:3/4;border:1px solid var(--rouge);border-radius:var(--arch);background:none}
+@media(max-width:800px){.shapes{grid-template-columns:1fr 1fr}}
+/* components (wie Website) */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--leinen)}
+.cols>div{padding:46px 30px 0;text-align:center;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
+.cols>div:last-child{border-right:0}
+.cols h3{font-size:24px;margin-bottom:16px}
+.cols p{font-size:15px;opacity:.8;max-width:270px;margin-bottom:40px}
+.cols a{display:block;width:calc(100% + 60px);margin:auto -30px 0;background:var(--rouge);color:var(--leinen);padding:18px;font:400 12px 'DM Mono';letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .25s}
+.cols a:hover{background:var(--salbei);color:var(--rouge)}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.cols>div{border-right:0;border-bottom:1px solid var(--line)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.step{border-top:1px solid var(--rouge);padding-top:16px}
+.step h4{font-size:22px;margin:8px 0 4px}
+.step p{font-size:15px;opacity:.75}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.four{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.four>div{padding:34px 26px;border-right:1px solid var(--line)}.four>div:last-child{border-right:0}
+.four .mono{color:var(--bordeaux);display:block;margin-bottom:34px}
+.four h3{font-size:22px;margin-bottom:12px;letter-spacing:.03em}
+.four p{font-size:15px;opacity:.8}
+@media(max-width:900px){.four{grid-template-columns:1fr 1fr}.four>div{border-bottom:1px solid var(--line)}}
+.logos{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
+.logos div{height:100px;display:grid;place-items:center;border-right:1px solid var(--line);opacity:.55;text-align:center;padding:10px}
+.logos div:last-child{border-right:0}
+@media(max-width:800px){.logos{grid-template-columns:1fr 1fr}.logos div{border-bottom:1px solid var(--line)}}
+.facts{display:flex;gap:40px;flex-wrap:wrap}
+.facts b{display:block;font:300 48px 'Josefin Sans';line-height:1;color:var(--mauve)}
+.facts span{font-size:13px;opacity:.7}
+.certwrap{background:var(--stein);padding:40px 30px}
+.certgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:700px}
+.cert{background:var(--leinen);border:1px solid var(--rouge);padding:32px 26px 26px;position:relative}
+.cert::after{content:"";position:absolute;inset:7px;border:1px solid var(--line);pointer-events:none}
+.cert .mono{color:var(--bordeaux)}
+.cert h3{font-size:20px;margin:10px 0;letter-spacing:.03em}
+.cert p{font-size:14px;opacity:.75;margin-bottom:18px}
+.cert .ph{height:100px}
+.seal{position:absolute;top:-20px;right:22px;width:52px;height:52px;border-radius:50%;background:var(--salbei);color:var(--rouge);display:grid;place-items:center;font:400 18px 'DM Mono'}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.trust span{border:1px solid var(--rouge);border-radius:999px;padding:7px 18px}
+@media(max-width:700px){.certgrid{grid-template-columns:1fr}}
+.gbwrap{background:var(--bordeaux);padding:50px 30px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:820px}
+.note{padding:26px 22px;box-shadow:0 14px 30px rgba(0,0,0,.35);position:relative;color:var(--rouge)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:54px;height:20px;background:rgba(255,255,255,.5);transform:translateX(-50%) rotate(-3deg)}
+.note.c0{background:var(--puder)}.note.c1{background:var(--salbei)}.note.c2{background:var(--leinen)}
+.note p{font-family:'Mrs Saint Delafield';font-size:34px;line-height:.95;margin-bottom:16px}
+.note small{font:400 11px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+@media(max-width:800px){.notes{grid-template-columns:1fr}}
+.formdemo{background:var(--salbei);padding:40px 30px}
+form{display:grid;gap:14px;background:var(--leinen);color:var(--text);padding:28px;max-width:460px}
+input,textarea,select{font:inherit;padding:13px 14px;border:1px solid var(--field);border-radius:0;background:var(--leinen);width:100%;color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--rouge)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;margin-bottom:5px;opacity:.7}
+.band{background:var(--rouge);color:var(--leinen);text-align:center;padding:60px 30px}
+.band h2 em{color:var(--puder)}
+.bwrap{position:relative;width:260px;height:260px;margin:30px auto 10px;display:flex;align-items:center;justify-content:center}
+.bc{position:absolute;border-radius:50%;background:rgba(233,207,202,.28);width:110px;height:110px;animation:breath 10s ease-in-out infinite}
+.bc.b2{background:rgba(233,207,202,.16);animation-name:breath2}.bc.b3{background:rgba(168,171,143,.2);animation-name:breath3}
+@keyframes breath{0%,100%{transform:scale(1)}40%{transform:scale(2.3)}}
+@keyframes breath2{0%,100%{transform:scale(1)}40%{transform:scale(1.8)}}
+@keyframes breath3{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}}
+.btxt{position:relative;font-family:'Mrs Saint Delafield';font-size:42px}
+.toastdemo{display:inline-block;background:var(--rouge);color:var(--leinen);padding:14px 26px;font:400 12px 'DM Mono';letter-spacing:.1em;text-transform:uppercase}
+.dodont{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-top:30px}
+.dodont>div{padding:26px 30px;border-right:1px solid var(--line)}.dodont>div:last-child{border-right:0}
+.dodont p{margin-bottom:10px}
+.dodont .no p{text-decoration:line-through;text-decoration-color:var(--mauve);opacity:.65}
+@media(max-width:800px){.dodont{grid-template-columns:1fr}.dodont>div{border-right:0;border-bottom:1px solid var(--line)}}
+footer{background:var(--rouge);color:var(--leinen);padding:60px 0 30px}
+footer .wm{font-family:'Mrs Saint Delafield';font-size:clamp(80px,14vw,170px);line-height:.8}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:36px;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="nav"><span class="mono" style="opacity:.75">Style Guide · Version 3</span><span class="mid">Anastasija</span><a class="r mono" href="../" style="color:inherit">Zur Website →</a></div>
+
+<header class="hero">
+  <div class="arc"></div><div class="arch ph"><span>Hauptfoto im Bogen</span></div>
+  <div class="tag"><div class="mono" style="margin-bottom:14px;opacity:.75">Pilates · Stuttgart und Umgebung</div><h1>Atmen. Aufrichten. Die Mitte spüren.</h1><a class="btn l" href="#">Anfrage senden</a></div>
+  <div class="wm">Anastasija</div>
+</header>
+<div class="bar mono"><span>Mattenpilates für Gyms, Firmen und Events</span><span>Stand 5. Dezember 2026</span></div>
+
+<section style="border-top:0"><div class="wrap">
+  <div class="mono">Style Guide · Version 3</div>
+  <h2>Dunkles Rot, Leinen, <em>Ruhe.</em></h2>
+  <p class="in">Alles hier ist entschieden und auf der Website genau so umgesetzt. Neu in Version 3: Josefin Sans und Jost statt Syne und Karla, Mrs Saint Delafield als einziger Namenszug, Schriftgrößen, alle Bausteine der Seite, Regeln zur Stimme und zur Bewegung.</p>
+</div></section>
+
+<!-- 01 Farben -->
+<section><div class="wrap">
+  <div class="mono">01 · Farben</div>
+  <h2>Sieben Töne, <em>drei führen.</em></h2>
+  <p class="in">Leinen, Stein und Rouge tragen die Seite. Die anderen vier sind Akzente. Es gibt keine weiteren Farben, auch kein reines Weiß.</p>
+  <div class="sw">
+    <div style="background:var(--rouge);color:var(--leinen)"><span class="n">Rouge</span><small>#3A0F15<br>Anker. Hero, Atem, Footer, Buttons, Text auf Hell.</small></div>
+    <div style="background:var(--bordeaux);color:var(--leinen)"><span class="n">Bordeaux</span><small>#5E1A22<br>Zweite Tiefe. Gästebuch-Fläche, kleine Beschriftungen auf Hell.</small></div>
+    <div style="background:var(--mauve);color:var(--leinen)"><span class="n">Mauve</span><small>#9B5D5A<br>Schreibschrift-Akzente, große Zahlen, Linien. Nur ab 24 px.</small></div>
+    <div style="background:var(--puder);color:var(--rouge)"><span class="n">Puder</span><small>#E9CFCA<br>Akzent auf Rouge, Gästebuch-Zettel, Atemkreis.</small></div>
+  </div>
+  <div class="sw sw2">
+    <div style="background:var(--leinen)"><span class="n">Leinen</span><small>#F4F0EA · Grundfläche, Formularfelder, Karten</small></div>
+    <div style="background:var(--stein)"><span class="n">Stein</span><small>#DDD5CB · Wechselflächen (Angebot, Zertifikate)</small></div>
+    <div style="background:var(--salbei);color:var(--rouge)"><span class="n">Salbei</span><small>#A8AB8F · der einzige Gegenton. Hover, Anfrage-Fläche, Siegel, Zettel.</small></div>
+  </div>
+  <div class="ratio" title="Mengenverhältnis"><div style="flex:55;background:var(--leinen)"></div><div style="flex:18;background:var(--stein)"></div><div style="flex:17;background:var(--rouge)"></div><div style="flex:5;background:var(--puder)"></div><div style="flex:3;background:var(--mauve)"></div><div style="flex:2;background:var(--salbei)"></div></div>
+  <p class="mono" style="margin-top:10px;opacity:.6">Mengenverhältnis: Leinen 55 · Stein 18 · Rouge 17 · Puder 5 · Mauve 3 · Salbei 2</p>
+
+  <div class="mono sub">Welche Schrift auf welcher Fläche</div>
+  <table>
+    <tr><th>Fläche</th><th>Text</th><th>Schreibschrift-Akzent</th><th>Kleine Beschriftung</th></tr>
+    <tr><td><span class="chip" style="background:var(--leinen)"></span> Leinen / Stein</td><td>Text #2A0C10</td><td>Mauve</td><td>Text oder Bordeaux, nie Mauve</td></tr>
+    <tr><td><span class="chip" style="background:var(--rouge)"></span> Rouge / Bordeaux</td><td>Leinen</td><td>Puder</td><td>Leinen, 70 % Deckkraft</td></tr>
+    <tr><td><span class="chip" style="background:var(--salbei)"></span> Salbei</td><td>Rouge</td><td>Rouge</td><td>Rouge, 75 % Deckkraft</td></tr>
+  </table>
+  <p class="mono" style="margin-top:14px;opacity:.6;line-height:1.7">Linien: Text #2A0C10 mit 25 % Deckkraft, immer 1 px. Formularränder 35 %.</p>
+</div></section>
+
+<!-- 02 Schriften -->
+<section><div class="wrap">
+  <div class="mono">02 · Schriften</div>
+  <h2>Vier Rollen, <em>vier Schriften.</em></h2>
+  <p class="in">Alle vier sind frei über Google Fonts verfügbar. Keine weiteren Schriften und keine fetten Schnitte.</p>
+  <div class="roles">
+    <div class="role"><span class="mono">Namenszug<br>Mrs Saint Delafield 400</span><span class="script" style="font-size:72px">Anastasija</span></div>
+    <div class="role"><span class="mono">Überschrift<br>Josefin Sans Light 300<br>Großbuchstaben · +0,04 em</span><span class="head" style="font-size:38px">Atmen. Aufrichten. Die Mitte <em>spüren.</em></span></div>
+    <div class="role"><span class="mono">Beschriftung<br>DM Mono 400 · 12 px<br>Großbuchstaben · +0,14 em</span><span class="mono">01 · Warum Pilates · Stuttgart und Umgebung</span></div>
+    <div class="role"><span class="mono">Fließtext<br>Jost Light 300 · 17 px<br>Zeilenhöhe 1,7</span><span>Eine Matte pro Person. Mehr braucht es nicht. Kein Aufbau, keine Geräte. Die Gruppe kommt an, atmet aus und bewegt sich.</span></div>
+  </div>
+
+  <div class="mono sub">Größen</div>
+  <table>
+    <tr><th>Element</th><th>Schrift</th><th>Größe</th><th>Einsatz</th></tr>
+    <tr><td>Name im Hero</td><td>Mrs Saint Delafield</td><td>110–340 px (24 vw)</td><td>Einmal oben, einmal im Footer (90–200 px)</td></tr>
+    <tr><td>Name in der Navigation</td><td>Mrs Saint Delafield</td><td>46 px</td><td>Mitte der Leiste, zugleich Link nach oben</td></tr>
+    <tr><td>H1</td><td>Josefin Sans 300</td><td>22–32 px</td><td>Nur der Leitsatz im Hero</td></tr>
+    <tr><td>H2</td><td>Josefin Sans 300</td><td>32–60 px (4,6 vw)</td><td>Abschnittstitel, ein Wort am Ende in Schreibschrift</td></tr>
+    <tr><td>H3 / H4</td><td>Josefin Sans 300</td><td>20–24 px</td><td>Karten, Schritte</td></tr>
+    <tr><td>Große Zahl</td><td>Josefin Sans 300</td><td>48 px, Mauve</td><td>Fakten unter „Über mich“</td></tr>
+    <tr><td>Fließtext</td><td>Jost 300</td><td>17 px · klein 14–15 px</td><td>Absätze max. 560 px breit</td></tr>
+    <tr><td>Beschriftung</td><td>DM Mono 400</td><td>11–12 px</td><td>Abschnittsnummer, Labels, Buttons, Leisten</td></tr>
+  </table>
+  <p class="in" style="margin-top:22px">Das Schreibschrift-Wort in der H2 ist 1,6-mal so groß wie die Überschrift und steht immer am Ende: „Was Pilates mit dem Körper <span class="script" style="font-size:1.6em;color:var(--mauve);line-height:.5">macht.</span>“</p>
+</div></section>
+
+<section class="band" style="padding:90px 0"><div class="wrap">
+  <div class="mono" style="opacity:.7">So wirkt ein Abschnitt in Rouge</div>
+  <h2>Dreißig <em>Sekunden.</em></h2>
+  <a class="btn l" href="#">Starten</a>
+</div></section>
+
+<!-- 03 Formen -->
+<section><div class="wrap">
+  <div class="mono">03 · Formen und Raster</div>
+  <h2>Bögen, <em>dünne Linien.</em></h2>
+  <div class="grid2" style="margin-top:30px">
+    <div><div class="mono" style="margin-bottom:12px">Regeln</div><ul>
+      <li>Bogen: oben voll gerundet, unten gerade (border-radius 999px 999px 0 0). Für das Hauptfoto und das Portrait.</li>
+      <li>Kreis: für Details und den Atemkreis.</li>
+      <li>Kästen nur aus 1-px-Linien, ohne Schatten und ohne Rundung.</li>
+      <li>Buttons und Schlagworte als Pille (voll gerundet).</li>
+      <li>Schatten gibt es nur bei den Gästebuch-Zetteln.</li>
+      <li>Feine Papierkörnung über der ganzen Seite, 20 % Deckkraft.</li>
+    </ul></div>
+    <div><div class="mono" style="margin-bottom:12px">Raster</div><ul>
+      <li>Inhaltsbreite max. 1160 px, Rand 32 px.</li>
+      <li>Abschnitte 110 px Abstand oben und unten, getrennt durch eine Linie oder einen Flächenwechsel.</li>
+      <li>Jeder Abschnitt beginnt mit Nummer · Titel in DM Mono, dann H2, dann ein kurzer Absatz.</li>
+      <li>Karten in 3 oder 4 Spalten, unter 900 px in 2, unter 560 px in 1.</li>
+    </ul></div>
+  </div>
+  <div class="shapes">
+    <div class="a ph"><span>Bogen</span></div>
+    <div class="b ph s"><span>Kreis</span></div>
+    <div class="ph p"><span>Rechteck</span></div>
+    <div class="d"></div>
+  </div>
+  <p class="mono" style="margin-top:12px;opacity:.6">Bogen · Kreis · Rechteck · Bogen als Linie (Hero, 35 % Leinen)</p>
+
+  <div class="mono sub">Buttons</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><a class="btn" href="#">Anfrage senden</a><a class="btn o" href="#">Wie es abläuft</a><span style="background:var(--rouge);padding:14px;display:inline-block"><a class="btn l" href="#">Auf Rouge</a></span></div>
+  <p class="mono" style="margin-top:12px;opacity:.6">Hover immer Salbei mit Rouge-Schrift · Kontur-Button füllt sich mit Rouge</p>
+</div></section>
+
+<!-- 04 Bausteine -->
+<section><div class="wrap">
+  <div class="mono">04 · Bausteine</div>
+  <h2>Was die Seite <em>braucht.</em></h2>
+
+  <div class="mono sub">Vorteile · vier Spalten</div>
+  <div class="four">
+    <div><span class="mono">01</span><h3>Die Mitte wird wach</h3><p>Tiefe Bauch- und Rückenmuskeln arbeiten.</p></div>
+    <div><span class="mono">02</span><h3>Der Körper richtet sich auf</h3><p>Haltung aus Kraft, nicht Anspannung.</p></div>
+    <div><span class="mono">03</span><h3>Bewegung ohne Härte</h3><p>Gelenkschonend, im Tempo der Gruppe.</p></div>
+    <div><span class="mono">04</span><h3>Ein Gegenpol</h3><p>Zu Hanteln, Laufband und Schreibtisch.</p></div>
+  </div>
+
+  <div class="mono sub">Angebot · Karten mit Fußleiste</div>
+  <div class="cols">
+    <div><h3>Gyms</h3><p>Feste Kurse oder Vertretung.</p><a href="#">Anfragen</a></div>
+    <div><h3>Firmen</h3><p>Zwanzig Minuten oder eine Stunde.</p><a href="#">Anfragen</a></div>
+    <div><h3>Events</h3><p>Ein ruhiger Moment im Programm.</p><a href="#">Anfragen</a></div>
+  </div>
+
+  <div class="mono sub">Ablauf · Schritte mit Rouge-Linie</div>
+  <div class="steps">
+    <div class="step"><span class="mono">01</span><h4>Anfrage</h4><p>Kurz schreiben, was ihr plant.</p></div>
+    <div class="step"><span class="mono">02</span><h4>Kennenlernen</h4><p>Gespräch oder Probestunde.</p></div>
+    <div class="step"><span class="mono">03</span><h4>Stunde</h4><p>Termine stehen, Anastasija kommt.</p></div>
+  </div>
+
+  <div class="mono sub">Logo-Leiste · Logos einfarbig in Rouge, 55 % Deckkraft</div>
+  <div class="logos"><div class="mono">[Logo]</div><div class="mono">[Logo]</div><div class="mono">[Logo]</div><div class="mono">[Logo]</div><div class="mono">[Logo]</div></div>
+
+  <div class="mono sub">Fakten · große Zahl in Mauve</div>
+  <div class="facts"><div><b>[X]</b><span>Jahre Erfahrung</span></div><div><b>[X]</b><span>Ausbildungen</span></div><div><b>[X]</b><span>Partner</span></div></div>
+
+  <div class="mono sub">Zertifikat · doppelte Linie, Siegel in Salbei, auf Stein</div>
+  <div class="certwrap">
+    <div class="certgrid">
+      <div class="cert"><div class="seal">✓</div><span class="mono">[Jahr]</span><h3>[Ausbildung]</h3><p>[Institut, Stadt]</p><div class="ph p"><span>Scan</span></div></div>
+      <div class="cert"><div class="seal">✓</div><span class="mono">[Jahr]</span><h3>[Weiterbildung]</h3><p>[Institut, Stadt]</p><div class="ph p"><span>Scan</span></div></div>
+    </div>
+    <div class="trust mono"><span>Schlagwort als Pille</span><span>Rouge-Linie</span></div>
+  </div>
+
+  <div class="mono sub">Gästebuch-Zettel · Puder, Salbei, Leinen im Wechsel, leicht gedreht</div>
+  <div class="gbwrap">
+    <div class="notes">
+      <div class="note c0" style="transform:rotate(-2deg)"><p>[Beispieltext eines Eintrags]</p><small>Name · Gym · Ort</small></div>
+      <div class="note c1" style="transform:rotate(2deg)"><p>[Beispieltext]</p><small>Name · Firma</small></div>
+      <div class="note c2" style="transform:rotate(-1deg)"><p>[Beispieltext]</p><small>Name · Event</small></div>
+    </div>
+  </div>
+
+  <div class="mono sub">Formular · Felder in Leinen, eckig, Rouge beim Fokus</div>
+  <div class="formdemo">
+    <form onsubmit="return false">
+      <div><label class="mono" for="d1">Name</label><input id="d1"></div>
+      <div><label class="mono" for="d2">Wer seid ihr?</label><select id="d2"><option>Gym</option><option>Firma</option><option>Event</option></select></div>
+      <div><label class="mono" for="d3">Was plant ihr?</label><textarea id="d3" placeholder="Ort, Wunschtermin, Gruppengröße"></textarea></div>
+      <button class="btn" type="submit">Anfrage senden</button>
+    </form>
+  </div>
+
+  <div class="mono sub">Atemkreis · 4 Sekunden ein, 6 Sekunden aus</div>
+  <div class="band">
+    <div class="bwrap"><div class="bc b3"></div><div class="bc b2"></div><div class="bc"></div><div class="btxt">Einatmen</div></div>
+  </div>
+
+  <div class="mono sub">Hinweis · erscheint unten mittig für knapp 4 Sekunden</div>
+  <span class="toastdemo">Schultern sinken lassen. Ausatmen.</span>
+</div></section>
+
+<!-- 05 Fotos -->
+<section><div class="wrap">
+  <div class="mono">05 · Fotos</div>
+  <h2>Warmes Licht, <em>ruhige Körper.</em></h2>
+  <div class="grid2" style="margin-top:30px">
+    <div><div class="mono" style="margin-bottom:12px">Bildbriefing</div><ul>
+      <li>Mattenpilates, keine Reformer</li><li>Warmes Seitenlicht, Töne zwischen Puder, Rotbraun und Stein</li><li>Viel Raum um den Körper, ruhige Posen</li><li>Details: Hände, Füße, Rücken, Atem</li><li>Räume mit Bögen, Vorhängen, Leinen</li><li>Am liebsten Fotos von Anastasija selbst im Gym oder bei einem Event</li></ul></div>
+    <div><div class="mono" style="margin-bottom:12px">Platzhalter</div><ul>
+      <li>Bis echte Fotos da sind, stehen Verläufe in den Bildflächen: Rotbraun (Standard), Salbei, Puder.</li>
+      <li>Hauptfoto im Hero und Portrait: Bogen, Hochformat 3:4.</li>
+      <li>Zertifikat-Scans: Rechteck.</li>
+      <li>Keine Stockfotos mit Reformer, Studio-Spiegeln oder Neonlicht.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 06 Stimme -->
+<section><div class="wrap">
+  <div class="mono">06 · Stimme</div>
+  <h2>Ruhig, körperlich, <em>genau.</em></h2>
+  <div class="grid2" style="margin-top:30px">
+    <div><div class="mono" style="margin-bottom:12px">Regeln</div><ul>
+      <li>Kurze Sätze, viel Weißraum.</li>
+      <li>„Ihr“ für Betreiber (Gyms, Firmen, Events), „du“ für Teilnehmende.</li>
+      <li>Über Anastasija in der dritten Person, nur unter „Über mich“ spricht sie selbst.</li>
+      <li>Keine Preise auf der Seite.</li>
+      <li>Stuttgart ist nur der Ort, keine Schwaben-Pointe.</li>
+    </ul></div>
+    <div><div class="mono" style="margin-bottom:12px">Vermeiden</div><ul>
+      <li>Esoterik und Heilversprechen</li>
+      <li>„ganzheitlich“, „Energie“, „Balance finden“</li>
+      <li>Ausrufezeichen und Fitness-Jargon</li>
+      <li>Ausgedachte Zahlen oder Kunden</li>
+    </ul></div>
+  </div>
+  <div class="dodont">
+    <div><div class="mono" style="margin-bottom:12px">So</div><p>Eine Matte pro Person. Mehr nicht.</p><p>Tiefe Bauch- und Rückenmuskeln arbeiten, langsam und kontrolliert.</p></div>
+    <div class="no"><div class="mono" style="margin-bottom:12px;text-decoration:none;opacity:1">Nicht so</div><p>Finde deine innere Balance mit ganzheitlichem Pilates!</p><p>Pilates heilt Rückenschmerzen in nur 4 Wochen!</p></div>
+  </div>
+</div></section>
+
+<!-- 07 Bewegung -->
+<section><div class="wrap">
+  <div class="mono">07 · Bewegung</div>
+  <h2>Langsam, wie <em>ausatmen.</em></h2>
+  <div class="grid2" style="margin-top:30px">
+    <div><div class="mono" style="margin-bottom:12px">Grundbewegung</div><ul>
+      <li>Inhalte gleiten beim Scrollen weich herein (1 Sekunde, 30 px).</li>
+      <li>Übergänge 0,25 Sekunden, nie schneller.</li>
+      <li>Hero: Bogen und Bogen-Linie folgen leicht der Maus.</li>
+      <li>Wer „Bewegung reduzieren“ eingestellt hat, sieht alles ohne Animation.</li>
+    </ul></div>
+    <div><div class="mono" style="margin-bottom:12px">Kleine Überraschungen</div><ul>
+      <li>Logo 5× klicken: Ringe fallen</li>
+      <li>„100“ tippen: The Hundred zählt mit</li>
+      <li>Konami-Code: der Name schwebt</li>
+      <li>20 Sekunden still: eine Erinnerung</li>
+      <li>Rechts: Wirbelsäule zeigt den Scrollstand</li>
+      <li>Maus: feine Ringe in Mauve</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="wm">Anastasija</div>
+  <div class="row mono"><span>Style Guide v3 · 5. Dezember 2026</span><span>Texte in [Klammern] sind Platzhalter</span><a href="../" style="color:inherit">Zur Website →</a></div>
+</div></footer>
+</body>
+</html>
