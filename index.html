@@ -10,7 +10,7 @@
 <meta name="description" content="Mattenpilates für Gyms, Firmen und Events in Stuttgart und Umgebung.">
 <title>Anastasija – Pilates in Stuttgart</title>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 
@@ -35,6 +35,7 @@
     <div class="rev"><span class="mono">03</span><h3>Bewegung ohne Härte</h3><p>Auf der Matte, gelenkschonend, im Tempo der Gruppe.</p></div>
     <div class="rev"><span class="mono">04</span><h3>Ein Gegenpol</h3><p>Zu Hanteln, Laufband und Schreibtisch.</p></div>
   </div>
+  <div class="pwh rev"><span class="mono">Powerhouse</span><p>Im Pilates heißt die Körpermitte Powerhouse: Bauch, unterer Rücken, Becken und Gesäß. Von dort kommt die Bewegung.</p></div>
   <div class="photos">
     <div class="ph rev"><img src="img/boegen.jpg?v=3" alt="Helle Rundbögen in einem cremefarbenen Gang" loading="lazy"></div>
     <div class="ph rev"><img src="img/detail.jpg?v=3" alt="Beine in mauvefarbener Leggings auf der Matte" loading="lazy"></div>
@@ -114,7 +115,7 @@
 </div></section>
 
 <footer><div class="wrap"><div class="wm">Anastasija</div>
-  <div class="row mono"><span>Pilates · Stuttgart und Umgebung · Fotos: Pexels</span><span>[E-Mail] · [Instagram]</span><span class="legal-links"><a href="gaestebuch/">Gästebuch</a><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></span><span>Powerhouse heißt die <span class="pw" id="pw">Körpermitte</span></span></div>
+  <div class="row mono"><span>Pilates · Stuttgart und Umgebung · Fotos: Pexels</span><span>[E-Mail] · [Instagram]</span><span class="legal-links"><a href="gaestebuch/">Gästebuch</a><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></span></div>
 </div></footer>
 
 <div id="spine"></div><div id="toast"></div>
@@ -123,7 +124,6 @@
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)};
-addEventListener('mousemove',()=>idle());
 // spine + reveal
 const sp=$('#spine');for(let i=0;i<16;i++)sp.append(document.createElement('i'));
 const upd=()=>{const p=scrollY/(document.body.scrollHeight-innerHeight||1),n=Math.round(p*16);$$('#spine i').forEach((v,i)=>v.classList.toggle('on',i<n||i===0))};addEventListener('scroll',upd);upd();
@@ -145,14 +145,12 @@ $('#cf').addEventListener('submit',e=>{e.preventDefault();toast('Das Formular is
 // eggs
 function rain(){for(let i=0;i<40;i++){const c=document.createElement('div');c.className='conf';const s=10+Math.random()*40;c.style.cssText+=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),6000)}}
 let lc=0,lt=0;$('#logo').addEventListener('click',e=>{const n=Date.now();lc=n-lt<900?lc+1:1;lt=n;if(lc>=5){e.preventDefault();lc=0;rain();toast('Ein Ring für jeden Atemzug.')}});
-let it;function idle(){clearTimeout(it);it=setTimeout(()=>toast('Schultern sinken lassen. Ausatmen.'),20000)}idle();
 let buf='',kon=[];const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-addEventListener('keydown',e=>{idle();if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  buf=(buf+e.key).slice(-3);if(buf==='100')hundred();
  kon.push(e.key);kon=kon.slice(-10);if(kon.join()===K.join()){const h=$('.hero');h.classList.toggle('wave');toast(h.classList.contains('wave')?'Leicht wie eine Feder.':'Wieder am Boden.')}});
 let hi;function hundred(){const o=$('#h100'),n=$('#hn');o.classList.add('on');let c=0;n.textContent=0;clearInterval(hi);hi=setInterval(()=>{c++;n.textContent=c;n.classList.remove('p');void n.offsetWidth;n.classList.add('p');if(c>=100){clearInterval(hi);setTimeout(()=>{o.classList.remove('on');rain();toast('Hundert. Gut geatmet.')},700)}},180)}
 $('#h100').addEventListener('click',()=>{clearInterval(hi);$('#h100').classList.remove('on')});
-$('#pw').addEventListener('mouseenter',()=>toast('Von dort kommt die Bewegung.'));
 </script>
 </body>
 </html>
