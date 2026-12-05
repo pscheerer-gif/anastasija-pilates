@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Anastasija – Style Guide v3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Josefin+Sans:wght@300;400&family=Jost:wght@300;400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Josefin+Sans:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 /* ===== Tokens: identisch mit der Website ===== */
 :root{
@@ -25,7 +28,7 @@ h1,h2,h3,h4,.head{font-family:'Josefin Sans',sans-serif;font-weight:300;text-tra
 .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
 section{padding:90px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(32px,4.6vw,60px);margin:16px 0 26px}
-h2 em,.head em{font-family:'Mrs Saint Delafield';font-style:normal;text-transform:none;letter-spacing:0;color:var(--mauve);font-size:1.6em;line-height:.5;font-weight:400}
+h2 em,.head em{font-style:italic;color:var(--mauve)}
 p.in{max-width:600px;opacity:.85}
 small{font-size:14px;line-height:1.5;display:block}
 .sub{margin-top:54px;margin-bottom:14px;color:var(--bordeaux)}
@@ -116,7 +119,6 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
 .cert h3{font-size:20px;margin:10px 0;letter-spacing:.03em}
 .cert p{font-size:14px;opacity:.75;margin-bottom:18px}
 .cert .ph{height:100px}
-.seal{position:absolute;top:-20px;right:22px;width:52px;height:52px;border-radius:50%;background:var(--salbei);color:var(--rouge);display:grid;place-items:center;font:400 18px 'DM Mono'}
 .trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .trust span{border:1px solid var(--rouge);border-radius:999px;padding:7px 18px}
 @media(max-width:700px){.certgrid{grid-template-columns:1fr}}
@@ -125,7 +127,7 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
 .note{padding:26px 22px;box-shadow:0 14px 30px rgba(0,0,0,.35);position:relative;color:var(--rouge)}
 .note::before{content:"";position:absolute;top:-10px;left:50%;width:54px;height:20px;background:rgba(255,255,255,.5);transform:translateX(-50%) rotate(-3deg)}
 .note.c0{background:var(--puder)}.note.c1{background:var(--salbei)}.note.c2{background:var(--leinen)}
-.note p{font-family:'Mrs Saint Delafield';font-size:34px;line-height:.95;margin-bottom:16px}
+.note p{font-size:18px;line-height:1.5;margin-bottom:16px}
 .note small{font:400 11px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 @media(max-width:800px){.notes{grid-template-columns:1fr}}
 .formdemo{background:var(--salbei);padding:40px 30px}
@@ -169,7 +171,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 <section style="border-top:0"><div class="wrap">
   <div class="mono">Style Guide · Version 3</div>
   <h2>Dunkles Rot, Leinen, <em>Ruhe.</em></h2>
-  <p class="in">Alles hier ist entschieden und auf der Website genau so umgesetzt. Neu in Version 3: Josefin Sans und Jost statt Syne und Karla, Mrs Saint Delafield als einziger Namenszug, Schriftgrößen, alle Bausteine der Seite, Regeln zur Stimme und zur Bewegung.</p>
+  <p class="in">Alles hier ist entschieden und auf der Website genau so umgesetzt. Neu in Version 3: Josefin Sans und Jost statt Syne und Karla, Mrs Saint Delafield nur für den Namen „Anastasija“, Schriftgrößen, alle Bausteine der Seite, Regeln zur Stimme und zur Bewegung.</p>
 </div></section>
 
 <!-- 01 Farben -->
@@ -180,20 +182,20 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
   <div class="sw">
     <div style="background:var(--rouge);color:var(--leinen)"><span class="n">Rouge</span><small>#3A0F15<br>Anker. Hero, Atem, Footer, Buttons, Text auf Hell.</small></div>
     <div style="background:var(--bordeaux);color:var(--leinen)"><span class="n">Bordeaux</span><small>#5E1A22<br>Zweite Tiefe. Gästebuch-Fläche, kleine Beschriftungen auf Hell.</small></div>
-    <div style="background:var(--mauve);color:var(--leinen)"><span class="n">Mauve</span><small>#9B5D5A<br>Schreibschrift-Akzente, große Zahlen, Linien. Nur ab 24 px.</small></div>
+    <div style="background:var(--mauve);color:var(--leinen)"><span class="n">Mauve</span><small>#9B5D5A<br>Kursive Akzentwörter, große Zahlen, Linien. Nur ab 24 px.</small></div>
     <div style="background:var(--puder);color:var(--rouge)"><span class="n">Puder</span><small>#E9CFCA<br>Akzent auf Rouge, Gästebuch-Zettel, Atemkreis.</small></div>
   </div>
   <div class="sw sw2">
     <div style="background:var(--leinen)"><span class="n">Leinen</span><small>#F4F0EA · Grundfläche, Formularfelder, Karten</small></div>
     <div style="background:var(--stein)"><span class="n">Stein</span><small>#DDD5CB · Wechselflächen (Angebot, Zertifikate)</small></div>
-    <div style="background:var(--salbei);color:var(--rouge)"><span class="n">Salbei</span><small>#A8AB8F · der einzige Gegenton. Hover, Anfrage-Fläche, Siegel, Zettel.</small></div>
+    <div style="background:var(--salbei);color:var(--rouge)"><span class="n">Salbei</span><small>#A8AB8F · der einzige Gegenton. Hover, Anfrage-Fläche, Zettel.</small></div>
   </div>
   <div class="ratio" title="Mengenverhältnis"><div style="flex:55;background:var(--leinen)"></div><div style="flex:18;background:var(--stein)"></div><div style="flex:17;background:var(--rouge)"></div><div style="flex:5;background:var(--puder)"></div><div style="flex:3;background:var(--mauve)"></div><div style="flex:2;background:var(--salbei)"></div></div>
   <p class="mono" style="margin-top:10px;opacity:.6">Mengenverhältnis: Leinen 55 · Stein 18 · Rouge 17 · Puder 5 · Mauve 3 · Salbei 2</p>
 
   <div class="mono sub">Welche Schrift auf welcher Fläche</div>
   <table>
-    <tr><th>Fläche</th><th>Text</th><th>Schreibschrift-Akzent</th><th>Kleine Beschriftung</th></tr>
+    <tr><th>Fläche</th><th>Text</th><th>Akzentwort (kursiv)</th><th>Kleine Beschriftung</th></tr>
     <tr><td><span class="chip" style="background:var(--leinen)"></span> Leinen / Stein</td><td>Text #2A0C10</td><td>Mauve</td><td>Text oder Bordeaux, nie Mauve</td></tr>
     <tr><td><span class="chip" style="background:var(--rouge)"></span> Rouge / Bordeaux</td><td>Leinen</td><td>Puder</td><td>Leinen, 70 % Deckkraft</td></tr>
     <tr><td><span class="chip" style="background:var(--salbei)"></span> Salbei</td><td>Rouge</td><td>Rouge</td><td>Rouge, 75 % Deckkraft</td></tr>
@@ -207,7 +209,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
   <h2>Vier Rollen, <em>vier Schriften.</em></h2>
   <p class="in">Alle vier sind frei über Google Fonts verfügbar. Keine weiteren Schriften und keine fetten Schnitte.</p>
   <div class="roles">
-    <div class="role"><span class="mono">Namenszug<br>Mrs Saint Delafield 400</span><span class="script" style="font-size:72px">Anastasija</span></div>
+    <div class="role"><span class="mono">Namenszug<br>Mrs Saint Delafield 400<br>nur für „Anastasija“</span><span class="script" style="font-size:72px">Anastasija</span></div>
     <div class="role"><span class="mono">Überschrift<br>Josefin Sans Light 300<br>Großbuchstaben · +0,04 em</span><span class="head" style="font-size:38px">Atmen. Aufrichten. Die Mitte <em>spüren.</em></span></div>
     <div class="role"><span class="mono">Beschriftung<br>DM Mono 400 · 12 px<br>Großbuchstaben · +0,14 em</span><span class="mono">01 · Warum Pilates · Stuttgart und Umgebung</span></div>
     <div class="role"><span class="mono">Fließtext<br>Jost Light 300 · 17 px<br>Zeilenhöhe 1,7</span><span>Eine Matte pro Person. Mehr braucht es nicht. Kein Aufbau, keine Geräte. Die Gruppe kommt an, atmet aus und bewegt sich.</span></div>
@@ -219,13 +221,13 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
     <tr><td>Name im Hero</td><td>Mrs Saint Delafield</td><td>110–340 px (24 vw)</td><td>Einmal oben, einmal im Footer (90–200 px)</td></tr>
     <tr><td>Name in der Navigation</td><td>Mrs Saint Delafield</td><td>46 px</td><td>Mitte der Leiste, zugleich Link nach oben</td></tr>
     <tr><td>H1</td><td>Josefin Sans 300</td><td>22–32 px</td><td>Nur der Leitsatz im Hero</td></tr>
-    <tr><td>H2</td><td>Josefin Sans 300</td><td>32–60 px (4,6 vw)</td><td>Abschnittstitel, ein Wort am Ende in Schreibschrift</td></tr>
+    <tr><td>H2</td><td>Josefin Sans 300</td><td>32–60 px (4,6 vw)</td><td>Abschnittstitel, ein Wort am Ende kursiv in Mauve</td></tr>
     <tr><td>H3 / H4</td><td>Josefin Sans 300</td><td>20–24 px</td><td>Karten, Schritte</td></tr>
     <tr><td>Große Zahl</td><td>Josefin Sans 300</td><td>48 px, Mauve</td><td>Fakten unter „Über mich“</td></tr>
     <tr><td>Fließtext</td><td>Jost 300</td><td>17 px · klein 14–15 px</td><td>Absätze max. 560 px breit</td></tr>
     <tr><td>Beschriftung</td><td>DM Mono 400</td><td>11–12 px</td><td>Abschnittsnummer, Labels, Buttons, Leisten</td></tr>
   </table>
-  <p class="in" style="margin-top:22px">Das Schreibschrift-Wort in der H2 ist 1,6-mal so groß wie die Überschrift und steht immer am Ende: „Was Pilates mit dem Körper <span class="script" style="font-size:1.6em;color:var(--mauve);line-height:.5">macht.</span>“</p>
+  <p class="in" style="margin-top:22px">Die Handschrift steht nur dort, wo der Name „Anastasija“ steht: Navigation, Hero, Footer und „Ich bin Anastasija“. Sonst nirgends, auch nicht im Gästebuch oder im Atemkreis. Das Akzentwort am Ende einer H2 ist Josefin Sans Light kursiv in Mauve (auf dunklen Flächen Puder): „Was Pilates mit dem Körper <em style="color:var(--mauve)">macht.</em>“</p>
 </div></section>
 
 <section class="band" style="padding:90px 0"><div class="wrap">
@@ -300,16 +302,16 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
   <div class="mono sub">Fakten · große Zahl in Mauve</div>
   <div class="facts"><div><b>[X]</b><span>Jahre Erfahrung</span></div><div><b>[X]</b><span>Ausbildungen</span></div><div><b>[X]</b><span>Partner</span></div></div>
 
-  <div class="mono sub">Zertifikat · doppelte Linie, Siegel in Salbei, auf Stein</div>
+  <div class="mono sub">Zertifikat · doppelte Linie auf Stein, ohne Siegel oder Häkchen</div>
   <div class="certwrap">
     <div class="certgrid">
-      <div class="cert"><div class="seal">✓</div><span class="mono">[Jahr]</span><h3>[Ausbildung]</h3><p>[Institut, Stadt]</p><div class="ph p"><span>Scan</span></div></div>
-      <div class="cert"><div class="seal">✓</div><span class="mono">[Jahr]</span><h3>[Weiterbildung]</h3><p>[Institut, Stadt]</p><div class="ph p"><span>Scan</span></div></div>
+      <div class="cert"><span class="mono">[Jahr]</span><h3>[Ausbildung]</h3><p>[Institut, Stadt]</p><div class="ph p"><span>Scan</span></div></div>
+      <div class="cert"><span class="mono">[Jahr]</span><h3>[Weiterbildung]</h3><p>[Institut, Stadt]</p><div class="ph p"><span>Scan</span></div></div>
     </div>
     <div class="trust mono"><span>Schlagwort als Pille</span><span>Rouge-Linie</span></div>
   </div>
 
-  <div class="mono sub">Gästebuch-Zettel · Puder, Salbei, Leinen im Wechsel, leicht gedreht</div>
+  <div class="mono sub">Gästebuch-Zettel · Puder, Salbei, Leinen im Wechsel, leicht gedreht, Text in Jost</div>
   <div class="gbwrap">
     <div class="notes">
       <div class="note c0" style="transform:rotate(-2deg)"><p>[Beispieltext eines Eintrags]</p><small>Name · Gym · Ort</small></div>
@@ -345,10 +347,11 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
     <div><div class="mono" style="margin-bottom:12px">Bildbriefing</div><ul>
       <li>Mattenpilates, keine Reformer</li><li>Warmes Seitenlicht, Töne zwischen Puder, Rotbraun und Stein</li><li>Viel Raum um den Körper, ruhige Posen</li><li>Details: Hände, Füße, Rücken, Atem</li><li>Räume mit Bögen, Vorhängen, Leinen</li><li>Am liebsten Fotos von Anastasija selbst im Gym oder bei einem Event</li></ul></div>
     <div><div class="mono" style="margin-bottom:12px">Platzhalter</div><ul>
-      <li>Bis echte Fotos da sind, stehen Verläufe in den Bildflächen: Rotbraun (Standard), Salbei, Puder.</li>
-      <li>Hauptfoto im Hero und Portrait: Bogen, Hochformat 3:4.</li>
+      <li>Bis Fotos von Anastasija da sind, stehen freie Fotos von Pexels auf der Seite (kostenlos, ohne Namensnennung nutzbar). Ausgewählt nach warmem Licht, Salbei- und Rosétönen, Gesichter möglichst nicht erkennbar.</li>
+      <li>Wo noch kein Foto ist, stehen Verläufe: Rotbraun (Standard), Salbei, Puder.</li>
+      <li>Hauptfoto im Hero und Portrait: Bogen, Hochformat 3:4. Bildreihe unter „Warum Pilates“: Bogen, Kreis, Rechteck.</li>
       <li>Zertifikat-Scans: Rechteck.</li>
-      <li>Keine Stockfotos mit Reformer, Studio-Spiegeln oder Neonlicht.</li></ul></div>
+      <li>Keine Stockfotos mit Reformer, Studio-Spiegeln oder Neonlicht. Fotos liegen im Ordner img/.</li></ul></div>
   </div>
 </div></section>
 
