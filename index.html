@@ -42,7 +42,13 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .ph{position:relative;overflow:hidden;background:linear-gradient(170deg,#C98F87,#8A4A48 55%,#4A141B);background-size:cover;background-position:center}
 .ph.s{background:linear-gradient(170deg,#C5C7AE,#A8AB8F 60%,#6E7258)}
 .ph.p{background:linear-gradient(170deg,#F2DDD8,#D9B0A8 60%,#9B5D5A)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.12) saturate(.92)}
+.duo{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.duo .ph{min-height:min(78vh,680px)}
+.duo .ph:first-child{background:var(--rouge)}.duo .ph:last-child{background:var(--leinen)}
+.duo figcaption{position:absolute;left:28px;bottom:24px;color:var(--leinen);z-index:2}
+.duo .ph:last-child figcaption{color:var(--rouge)}
+@media(max-width:800px){.duo{grid-template-columns:1fr}.duo .ph{min-height:420px}}
 .photos{display:grid;grid-template-columns:.95fr .75fr 1.3fr;gap:24px;margin-top:60px;align-items:end}
 .photos .ph:nth-child(1){aspect-ratio:4/5;border-radius:var(--arch)}
 .photos .ph:nth-child(2){aspect-ratio:1;border-radius:50%}
@@ -173,7 +179,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 
 <header class="hero" id="top">
   <div class="arc" data-d="-14"></div>
-  <div class="arch ph" data-d="10"><img src="img/hero.jpg" alt="Frau im salbeifarbenen Top dehnt sich auf der Matte im warmen Licht"></div>
+  <div class="arch ph" data-d="10"><img src="img/hero.jpg" alt="Frau in cremefarbener Sportkleidung sitzt entspannt auf hellem Boden"></div>
   <div class="tag"><div class="mono" style="margin-bottom:14px;opacity:.75">Pilates · Stuttgart und Umgebung</div><h1>Atmen. Aufrichten. Die Mitte spüren.</h1><a class="btn l" href="#anfrage">Anfrage senden</a></div>
   <div class="wm">Anastasija</div>
 </header>
@@ -190,11 +196,16 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
     <div class="rev"><span class="mono">04</span><h3>Ein Gegenpol</h3><p>Zu Hanteln, Laufband und Schreibtisch.</p></div>
   </div>
   <div class="photos">
-    <div class="ph rev"><img src="img/bogen.jpg" alt="Frau im rosa Top dehnt sich auf der Matte im Abendlicht" loading="lazy"></div>
-    <div class="ph rev"><img src="img/detail.jpg" alt="Beine mit Pilatesball vor rosa Hintergrund" loading="lazy"></div>
-    <div class="ph rev"><img src="img/gruppe.jpg" alt="Gruppe dehnt sich auf Matten in einem Studio mit Ziegelwand" loading="lazy"></div>
+    <div class="ph rev"><img src="img/boegen.jpg" alt="Helle Rundbögen in einem cremefarbenen Gang" loading="lazy"></div>
+    <div class="ph rev"><img src="img/detail.jpg" alt="Beine in mauvefarbener Leggings auf der Matte" loading="lazy"></div>
+    <div class="ph rev"><img src="img/lampe.jpg" alt="Runde Papierlampe in warmem Licht vor dunkelrotem Grund" loading="lazy"></div>
   </div>
 </div></section>
+
+<div class="duo">
+  <figure class="ph" style="margin:0"><img src="img/rouge.jpg" alt="Frau in mauvefarbener Sportkleidung streckt die Arme vor dunkelrotem Grund" loading="lazy"><figcaption class="mono">Atmen. Aufrichten.</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="img/matte.jpg" alt="Cremefarbene Matte, zusammengerollt unter dem Arm" loading="lazy"><figcaption class="mono">Eine Matte pro Person</figcaption></figure>
+</div>
 
 <section id="buchen" style="background:var(--stein)"><div class="wrap">
   <div class="mono">02 · Für euch</div>
@@ -227,7 +238,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 </div></section>
 
 <section id="ueber"><div class="wrap split">
-  <div class="ph rev" data-d="0"><img src="img/ueber.jpg" alt="Dehnung auf der Matte, Rücken und Arm im Seitenlicht" loading="lazy"></div>
+  <div class="ph rev" data-d="0"><img src="img/ueber.jpg" alt="Hände und Ärmel eines puderfarbenen Pullovers" loading="lazy"></div>
   <div class="rev">
     <div class="mono">05 · Über mich</div>
     <h2>Ich bin <em class="name">Anastasija.</em></h2>
