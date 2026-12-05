@@ -87,15 +87,17 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 /* band + breath */
 .band{background:var(--rouge);color:var(--leinen);text-align:center;border:0}
 .band h2 em{color:var(--puder)}
-.bwrap{position:relative;width:300px;height:300px;margin:44px auto 26px;display:flex;align-items:center;justify-content:center}
+.bwrap{position:relative;width:300px;height:300px;margin:44px auto 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.bwrap:focus-visible{outline:1px solid var(--puder);outline-offset:6px}
 .bc{position:absolute;border-radius:50%;background:rgba(233,207,202,.28);width:130px;height:130px;transition:transform 4s ease-in-out}
 .bc.b2{background:rgba(233,207,202,.16)}.bc.b3{background:rgba(168,171,143,.2)}
 .bwrap.in .bc{transform:scale(2.3)}.bwrap.in .b2{transform:scale(1.8)}.bwrap.in .b3{transform:scale(1.4)}
-.bwrap.out .bc{transition-duration:6s}
-.btxt{position:relative;font-family:'Mrs Saint Delafield';font-size:46px}
+.btxt{position:relative;font:300 24px 'Josefin Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.bnum{position:relative;margin-top:10px;opacity:.75;min-height:1.6em}
+.band .in{margin:0 auto}
 /* certs */
 .certs{background:var(--stein)}
-.certgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.certgrid{display:grid;grid-template-columns:minmax(0,380px);gap:26px;margin-top:44px}
 .cert{background:var(--leinen);border:1px solid var(--rouge);padding:32px 26px 26px;position:relative;transition:transform .3s}
 .cert:hover{transform:translateY(-6px)}
 .cert::after{content:"";position:absolute;inset:7px;border:1px solid var(--line);pointer-events:none}
@@ -142,8 +144,6 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 #spine i{width:12px;height:2px;background:rgba(42,12,16,.25);transition:all .3s}
 #spine i.on{background:var(--mauve);width:20px}
 @media(max-width:700px){#spine{display:none}}
-.ring{position:fixed;width:12px;height:12px;border:1px solid var(--mauve);border-radius:50%;pointer-events:none;z-index:80;animation:fade .9s forwards}
-@keyframes fade{to{transform:scale(4);opacity:0}}
 #toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);background:var(--rouge);color:var(--leinen);padding:14px 26px;z-index:120;transition:transform .5s;font:400 12px 'DM Mono';letter-spacing:.1em;text-transform:uppercase;max-width:92vw;text-align:center}
 #toast.on{transform:translate(-50%,0)}
 #h100{position:fixed;inset:0;background:var(--rouge);color:var(--leinen);z-index:110;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
@@ -194,22 +194,22 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
   <div class="steps rev">
     <div class="step"><span class="mono">01</span><h4>Anfrage</h4><p>Kurz schreiben, was ihr plant und wann.</p></div>
     <div class="step"><span class="mono">02</span><h4>Kennenlernen</h4><p>Ein kurzes Gespräch oder eine Probestunde.</p></div>
-    <div class="step"><span class="mono">03</span><h4>Stunde</h4><p>Termine stehen, Anastasija kommt.</p></div>
+    <div class="step"><span class="mono">03</span><h4>Stunde</h4><p>Die Termine stehen, ich komme zu euch.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="mono">03 · Zusammenarbeit</div>
-  <h2>Hier hat Anastasija <em>unterrichtet.</em></h2>
+  <h2>Hier habe ich <em>unterrichtet.</em></h2>
   <div class="logos"><div class="mono">[Logo Gym]</div><div class="mono">[Logo Gym]</div><div class="mono">[Logo Firma]</div><div class="mono">[Logo Event]</div><div class="mono">[Logo Partner]</div></div>
   <p class="mono" style="margin-top:16px;opacity:.6">Platzhalter, bis geklärt ist, welche Namen genannt werden dürfen</p>
 </div></section>
 
 <section class="band" id="atem"><div class="wrap">
   <div class="mono" style="opacity:.7">04 · Atmen</div>
-  <h2>Dreißig <em>Sekunden.</em></h2>
-  <p style="opacity:.8">Einatmen, wenn der Kreis wächst. Ausatmen, wenn er kleiner wird.</p>
-  <div class="bwrap" id="bw"><div class="bc b3"></div><div class="bc b2"></div><div class="bc"></div><div class="btxt" id="bt">Start</div></div>
+  <h2>Boxatmung. Probier sie <em>aus.</em></h2>
+  <p class="in" style="opacity:.85">Einatmen, halten, ausatmen, halten. Jeweils vier Sekunden, wie die vier Seiten einer Box. Die Boxatmung gehört nicht zum klassischen Pilates, passt aber gut dazu: Auch auf der Matte führt der Atem jede Bewegung. Viele nutzen sie, um zwischendurch ruhiger zu werden. Probier es selbst, vielleicht fühlst du dich danach ein bisschen besser.</p>
+  <div class="bwrap" id="bw" role="button" tabindex="0" aria-label="Boxatmung starten oder stoppen"><div class="bc b3"></div><div class="bc b2"></div><div class="bc"></div><div class="btxt" id="bt">Start</div><div class="bnum mono" id="bn">In den Kreis tippen</div></div>
   <button class="btn l" id="bbtn">Starten</button>
 </div></section>
 
@@ -218,7 +218,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
   <div class="rev">
     <div class="mono">05 · Über mich</div>
     <h2>Ich bin <em>Anastasija.</em></h2>
-    <p class="in">[Platzhalter] Ich bin Pilates-Trainerin in Stuttgart und unterrichte Mattenpilates, [in Gyms / bei Events]. Mir geht es um den Moment, in dem der Körper wieder mitmacht. [Warum sie das begeistert: ein Satz von ihr.]</p>
+    <p class="in">[Platzhalter] Ich bin Pilates-Trainerin in Stuttgart und unterrichte Mattenpilates, [in Gyms / bei Events]. Mir geht es um den Moment, in dem der Körper wieder mitmacht. [Warum mich das begeistert: ein Satz von dir.]</p>
     <div class="facts"><div><b>[X]</b><span>Jahre Erfahrung</span></div><div><b>[X]</b><span>Ausbildungen</span></div><div><b>[X]</b><span>Partner</span></div></div>
   </div>
 </div></section>
@@ -226,18 +226,16 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 <section class="certs" id="zertifikate"><div class="wrap">
   <div class="mono">06 · Qualifikation</div>
   <h2>Gelernt, geprüft, <em>zertifiziert.</em></h2>
-  <p class="in">Alles, was Betreiber vor einer Buchung wissen wollen. Auf jedes Feld kann ein Scan.</p>
+  <p class="in">Meine Ausbildung, und was ihr vor einer Buchung wissen wollt.</p>
   <div class="certgrid">
     <div class="cert rev"><div class="seal">✓</div><span class="mono">[Jahr]</span><h3>[Pilates-Matwork-Ausbildung]</h3><p>[Institut, Stadt]<br>[Umfang in Stunden]</p><div class="ph p"><span>[Scan]</span></div></div>
-    <div class="cert rev"><div class="seal">✓</div><span class="mono">[Jahr]</span><h3>[Weiterbildung]</h3><p>[Institut, Stadt]</p><div class="ph p"><span>[Scan]</span></div></div>
-    <div class="cert rev"><div class="seal">✓</div><span class="mono">[Jahr]</span><h3>[Erste Hilfe / Lizenz]</h3><p>[Aussteller]<br>[gültig bis]</p><div class="ph p"><span>[Scan]</span></div></div>
   </div>
   <div class="trust mono"><span>[Haftpflicht vorhanden]</span><span>[Führungszeugnis auf Anfrage]</span><span>[Rechnung / selbstständig]</span></div>
 </div></section>
 
 <section class="gb" id="gaestebuch"><div class="wrap">
   <div class="rev"><div class="mono" style="opacity:.7">07 · Gästebuch</div><h2>Ein paar Worte <em>dalassen.</em></h2>
-    <p style="opacity:.8;margin-bottom:26px">Wer eine Stunde mit ihr hatte, darf hier etwas hinterlassen.</p>
+    <p style="opacity:.8;margin-bottom:26px">Du hattest eine Stunde bei mir? Dann freue ich mich über ein paar Worte.</p>
     <form id="gf">
       <div><label class="mono" for="gn">Dein Name</label><input id="gn" maxlength="40" required></div>
       <div><label class="mono" for="gr">Ich komme von</label><select id="gr"><option>einem Gym</option><option>einem Studio</option><option>einer Firma</option><option>einem Event</option><option>Sonstiges</option></select></div>
@@ -252,7 +250,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 </div></section>
 
 <section class="contact" id="anfrage"><div class="wrap">
-  <div><div class="mono" style="opacity:.75">08 · Anfrage</div><h2>Eine Stunde <em>bei euch?</em></h2><p>Erzählt kurz, was ihr plant. Anastasija meldet sich.</p></div>
+  <div><div class="mono" style="opacity:.75">08 · Anfrage</div><h2>Eine Stunde <em>bei euch?</em></h2><p>Erzählt kurz, was ihr plant. Ich melde mich bei euch.</p></div>
   <form id="cf">
     <div><label class="mono" for="cn">Name</label><input id="cn" required></div>
     <div><label class="mono" for="ca">Wer seid ihr?</label><select id="ca"><option>Gym</option><option>Firma</option><option>Event</option><option>Sonstiges</option></select></div>
@@ -271,18 +269,24 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)};
-// ring trail + parallax
-let lr=0;addEventListener('mousemove',e=>{idle();const n=performance.now();if(n-lr>140){lr=n;const r=document.createElement('div');r.className='ring';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),900)}
+// parallax
+addEventListener('mousemove',e=>{idle();
  const h=$('.hero'),b=h.getBoundingClientRect();if(b.bottom>0){const dx=(e.clientX-innerWidth/2)/innerWidth,dy=(e.clientY-innerHeight/2)/innerHeight;$$('[data-d]',h).forEach(el=>{const d=+el.dataset.d;el.style.transform=`translate(${dx*d*2}px,${dy*d*2}px)`})}});
 // spine + reveal
 const sp=$('#spine');for(let i=0;i<16;i++)sp.append(document.createElement('i'));
 const upd=()=>{const p=scrollY/(document.body.scrollHeight-innerHeight||1),n=Math.round(p*16);$$('#spine i').forEach((v,i)=>v.classList.toggle('on',i<n||i===0))};addEventListener('scroll',upd);upd();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rev').forEach(r=>io.observe(r));
 // breath
-let bOn=false,bT;const bw=$('#bw'),bt=$('#bt'),bb=$('#bbtn');
-function cycle(n){if(!bOn||n<=0){bOn=false;bw.className='bwrap';bt.textContent='Danke.';bb.textContent='Nochmal';return}
- bw.className='bwrap in';bt.textContent='Einatmen';bT=setTimeout(()=>{bw.className='bwrap out';bt.textContent='Ausatmen';bT=setTimeout(()=>cycle(n-1),6000)},4000)}
-bb.addEventListener('click',()=>{if(bOn){bOn=false;clearTimeout(bT);bw.className='bwrap';bt.textContent='Start';bb.textContent='Starten';return}bOn=true;bb.textContent='Stopp';cycle(3)});
+// box breathing: 4 s in, hold, out, hold; 3 rounds
+let bOn=false,bT,bI;const bw=$('#bw'),bt=$('#bt'),bn=$('#bn'),bb=$('#bbtn');
+const PH=[['Einatmen','in'],['Halten','in'],['Ausatmen',''],['Halten','']];
+function stopB(done){bOn=false;clearTimeout(bT);clearInterval(bI);bw.className='bwrap';bt.textContent=done?'Danke.':'Start';bn.textContent=done?'Nochmal? In den Kreis tippen':'In den Kreis tippen';bb.textContent=done?'Nochmal':'Starten'}
+function step(i){if(!bOn)return;if(i>=12){stopB(true);return}
+ const [t,c]=PH[i%4];bw.className='bwrap '+c;bt.textContent=t;let n=4;bn.textContent=n;clearInterval(bI);
+ bI=setInterval(()=>{n--;if(n>0)bn.textContent=n},1000);bT=setTimeout(()=>step(i+1),4000)}
+function toggleB(){if(bOn){stopB(false);return}bOn=true;bb.textContent='Stopp';step(0)}
+bb.addEventListener('click',toggleB);bw.addEventListener('click',toggleB);
+bw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleB()}});
 // guestbook (shared when db is available)
 let list=[],db=null,loadT;
 function draw(){const box=$('#notes');box.textContent='';if(!list.length){const d=document.createElement('div');d.className='empty mono';d.textContent='Noch leer. Der erste Eintrag gehört dir.';box.append(d);return}

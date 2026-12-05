@@ -137,12 +137,12 @@ label{display:block;margin-bottom:5px;opacity:.7}
 .band{background:var(--rouge);color:var(--leinen);text-align:center;padding:60px 30px}
 .band h2 em{color:var(--puder)}
 .bwrap{position:relative;width:260px;height:260px;margin:30px auto 10px;display:flex;align-items:center;justify-content:center}
-.bc{position:absolute;border-radius:50%;background:rgba(233,207,202,.28);width:110px;height:110px;animation:breath 10s ease-in-out infinite}
+.bc{position:absolute;border-radius:50%;background:rgba(233,207,202,.28);width:110px;height:110px;animation:breath 16s ease-in-out infinite}
 .bc.b2{background:rgba(233,207,202,.16);animation-name:breath2}.bc.b3{background:rgba(168,171,143,.2);animation-name:breath3}
-@keyframes breath{0%,100%{transform:scale(1)}40%{transform:scale(2.3)}}
-@keyframes breath2{0%,100%{transform:scale(1)}40%{transform:scale(1.8)}}
-@keyframes breath3{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}}
-.btxt{position:relative;font-family:'Mrs Saint Delafield';font-size:42px}
+@keyframes breath{0%,100%{transform:scale(1)}25%,50%{transform:scale(2.3)}75%{transform:scale(1)}}
+@keyframes breath2{0%,100%{transform:scale(1)}25%,50%{transform:scale(1.8)}75%{transform:scale(1)}}
+@keyframes breath3{0%,100%{transform:scale(1)}25%,50%{transform:scale(1.4)}75%{transform:scale(1)}}
+.btxt{position:relative;font:300 22px 'Josefin Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .toastdemo{display:inline-block;background:var(--rouge);color:var(--leinen);padding:14px 26px;font:400 12px 'DM Mono';letter-spacing:.1em;text-transform:uppercase}
 .dodont{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-top:30px}
 .dodont>div{padding:26px 30px;border-right:1px solid var(--line)}.dodont>div:last-child{border-right:0}
@@ -328,9 +328,9 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
     </form>
   </div>
 
-  <div class="mono sub">Atemkreis · 4 Sekunden ein, 6 Sekunden aus</div>
+  <div class="mono sub">Atemkreis · Boxatmung: je 4 Sekunden ein, halten, aus, halten · Tipp in den Kreis startet und stoppt</div>
   <div class="band">
-    <div class="bwrap"><div class="bc b3"></div><div class="bc b2"></div><div class="bc"></div><div class="btxt">Einatmen</div></div>
+    <div class="bwrap"><div class="bc b3"></div><div class="bc b2"></div><div class="bc"></div><div class="btxt">Einatmen</div><div class="mono" style="position:relative;margin-top:10px;opacity:.75">4</div></div>
   </div>
 
   <div class="mono sub">Hinweis · erscheint unten mittig für knapp 4 Sekunden</div>
@@ -360,7 +360,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
     <div><div class="mono" style="margin-bottom:12px">Regeln</div><ul>
       <li>Kurze Sätze, viel Weißraum.</li>
       <li>„Ihr“ für Betreiber (Gyms, Firmen, Events), „du“ für Teilnehmende.</li>
-      <li>Über Anastasija in der dritten Person, nur unter „Über mich“ spricht sie selbst.</li>
+      <li>Die ganze Seite ist in der Ich-Perspektive: Anastasija spricht selbst („ich komme zu euch“, nie „Anastasija kommt“).</li>
       <li>Keine Preise auf der Seite.</li>
       <li>Stuttgart ist nur der Ort, keine Schwaben-Pointe.</li>
     </ul></div>
@@ -394,7 +394,6 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
       <li>Konami-Code: der Name schwebt</li>
       <li>20 Sekunden still: eine Erinnerung</li>
       <li>Rechts: Wirbelsäule zeigt den Scrollstand</li>
-      <li>Maus: feine Ringe in Mauve</li>
     </ul></div>
   </div>
 </div></section>
