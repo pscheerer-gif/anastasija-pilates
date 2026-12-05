@@ -40,14 +40,16 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .photos .ph:nth-child(3){aspect-ratio:3/2}
 @media(max-width:800px){.photos{grid-template-columns:1fr 1fr}.photos .ph:nth-child(3){grid-column:1/-1}}
 .ph span{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--leinen);text-align:center;width:84%;transition:opacity .2s}
-/* hero: nur Rouge und Schrift, keine Bewegung, kein Foto */
-.hero{position:relative;min-height:100vh;padding:120px 4vw 6vh;background:var(--rouge);color:var(--leinen);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden}
-.hero .tag .mono{opacity:.75;margin-bottom:18px}
-.hero .tag h1{font-size:clamp(22px,2.6vw,34px)}
-.hero .wm{font-family:'Mrs Saint Delafield';font-size:min(21vw,340px);line-height:1;padding:.15em .15em 0;color:var(--leinen);white-space:nowrap}
+/* hero: Rouge links mit Leitsatz und Name, Foto rechts, keine Bewegung, kein Button */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);height:100vh;min-height:640px;padding-top:70px;background:var(--rouge)}
+.hero .hl{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:9vh 5vw 5vh;color:var(--leinen);min-width:0}
+.hero .tag{max-width:380px}
+.hero .tag h1{font-size:clamp(22px,2.6vw,32px)}
+.hero .wm{font-family:'Mrs Saint Delafield';font-size:min(11.8vw,220px);line-height:1;padding:.12em .14em 0;margin:0 -.14em;color:var(--leinen);white-space:nowrap}
+.hero .hr{position:relative;min-height:0}.hero .hr img{position:absolute;inset:0;object-position:50% 30%}
 .hero.wave .wm{animation:wv 1.6s ease-in-out infinite}
 @keyframes wv{50%{transform:translateY(-14px) rotate(-1.5deg)}}
-@media(max-width:800px){.hero{min-height:80vh}.hero .wm{font-size:24vw}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;height:auto}.hero .hl{min-height:72vh;gap:40px}.hero .wm{font-size:25vw}.hero .hr{height:70vh}}
 .bar{padding:14px 32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 /* benefits */
 .four{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:40px}
