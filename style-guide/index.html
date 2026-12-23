@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Anastasija – Style Guide</title>
 <link rel="stylesheet" href="../css/fonts.css">
-<link rel="stylesheet" href="../css/site.css?v=7">
+<link rel="stylesheet" href="../css/site.css?v=8">
 <style>
 /* Farben, Schriften und Bausteine kommen aus css/site.css. Hier steht nur das Layout des Guides. */
 section{padding:80px 0}
@@ -56,37 +56,35 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
 </head>
 <body>
 
-<div class="nav"><span>Style Guide, Version 4</span><span class="mid">Anastasija</span><a class="r" href="../">Zur Website</a></div>
+<div class="nav"><span>Style Guide, Version 5</span><span class="mid">Anastasija</span><a class="r" href="../">Zur Website</a></div>
 
 <section><div class="wrap">
   <h1 style="font-size:clamp(32px,4.2vw,54px);margin-bottom:28px">Style Guide</h1>
-  <p class="in">Alles hier ist auf der Website so umgesetzt. Neu in Version 4 (23. Dezember 2026): Überschriften haben kein kursives Wort und keine nummerierte Zeile darüber. Angebot, Vorteile und Ausbildung stehen ohne Karten auf der Fläche, und beim Scrollen blendet nichts mehr ein.</p>
+  <p class="in">Alles hier ist auf der Website so umgesetzt. Neu in Version 5 (23. Dezember 2026): Die Fotos von Anastasija bestimmen die Bildwelt, und Salbei ist entfallen. Seit Version 4 gilt: Überschriften haben kein kursives Wort und keine nummerierte Zeile darüber. Angebot, Vorteile und Ausbildung stehen ohne Karten auf der Fläche, und beim Scrollen blendet nichts mehr ein.</p>
 </div></section>
 
 <!-- Farben -->
 <section><div class="wrap">
-  <h2>Sieben Töne, drei führen</h2>
-  <p class="in">Leinen, Stein und Rouge tragen die Seite. Die anderen vier sind Akzente. Es gibt keine weiteren Farben, auch kein reines Weiß.</p>
+  <h2>Sechs Töne, drei führen</h2>
+  <p class="in">Leinen, Stein und Rouge tragen die Seite. Die anderen drei sind Akzente. Es gibt keine weiteren Farben, auch kein reines Weiß.</p>
   <div class="sw">
     <div style="background:var(--rouge);color:var(--leinen)"><span class="n">Rouge</span><small>#3A0F15<br>Anker. Hero, Atem, Footer, Buttons, Text auf Hell.</small></div>
     <div style="background:var(--bordeaux);color:var(--leinen)"><span class="n">Bordeaux</span><small>#5E1A22<br>Zweite Tiefe. Kleine Überschriften und Hinweise auf Hell.</small></div>
     <div style="background:var(--mauve);color:var(--leinen)"><span class="n">Mauve</span><small>#9B5D5A<br>Große Namen im Angebot, „Anastasija“ unter Über mich, Linien. Nur ab 24 px.</small></div>
-    <div style="background:var(--puder);color:var(--rouge)"><span class="n">Puder</span><small>#E9CFCA<br>Atemkreis und Akzente auf Rouge.</small></div>
+    <div style="background:var(--puder);color:var(--rouge)"><span class="n">Puder</span><small>#E9CFCA<br>Anfrage-Fläche, Atemkreis und Akzente auf Rouge.</small></div>
   </div>
   <div class="sw sw2">
     <div style="background:var(--leinen)"><span class="n">Leinen</span><small>#F4F0EA<br>Grundfläche, Formularfelder</small></div>
     <div style="background:var(--stein)"><span class="n">Stein</span><small>#DDD5CB<br>Wechselflächen (Angebot, Ausbildung)</small></div>
-    <div style="background:var(--salbei);color:var(--rouge)"><span class="n">Salbei</span><small>#A8AB8F<br>Der einzige Gegenton. Hover, Anfrage-Fläche.</small></div>
   </div>
-  <div class="ratio" title="Mengenverhältnis"><div style="flex:55;background:var(--leinen)"></div><div style="flex:18;background:var(--stein)"></div><div style="flex:17;background:var(--rouge)"></div><div style="flex:5;background:var(--puder)"></div><div style="flex:3;background:var(--mauve)"></div><div style="flex:2;background:var(--salbei)"></div></div>
-  <p class="hint" style="margin-top:10px">Mengenverhältnis in Prozent: Leinen 55, Stein 18, Rouge 17, Puder 5, Mauve 3, Salbei 2.</p>
+  <div class="ratio" title="Mengenverhältnis"><div style="flex:55;background:var(--leinen)"></div><div style="flex:18;background:var(--stein)"></div><div style="flex:17;background:var(--rouge)"></div><div style="flex:7;background:var(--puder)"></div><div style="flex:3;background:var(--mauve)"></div></div>
+  <p class="hint" style="margin-top:10px">Mengenverhältnis in Prozent: Leinen 55, Stein 18, Rouge 17, Puder 7, Mauve 3.</p>
 
   <h3 class="sub">Welche Schrift auf welcher Fläche</h3>
   <table>
     <tr><th>Fläche</th><th>Text</th><th>Große Akzente</th><th>Kleine Beschriftung</th></tr>
     <tr><td><span class="chip" style="background:var(--leinen)"></span> Leinen / Stein</td><td>Text #2A0C10</td><td>Mauve</td><td>Text oder Bordeaux, nie Mauve</td></tr>
     <tr><td><span class="chip" style="background:var(--rouge)"></span> Rouge / Bordeaux</td><td>Leinen</td><td>Puder</td><td>Leinen, 70 % Deckkraft</td></tr>
-    <tr><td><span class="chip" style="background:var(--salbei)"></span> Salbei</td><td>Rouge</td><td>Rouge</td><td>Rouge, 75 % Deckkraft</td></tr>
   </table>
   <p class="hint" style="margin-top:14px">Linien: Text #2A0C10 mit 25 % Deckkraft, immer 1 px. Formularränder 35 %.</p>
 </div></section>
@@ -143,7 +141,7 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
 
   <h3 class="sub">Buttons</h3>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><a class="btn" href="#">Anfrage senden</a><a class="btn o" href="#">Wie es abläuft</a><span style="background:var(--rouge);padding:14px;display:inline-block"><a class="btn l" href="#">Auf Rouge</a></span></div>
-  <p class="hint" style="margin-top:12px">Beim Darüberfahren wird der Button Salbei mit Rouge-Schrift. Der Kontur-Button füllt sich mit Rouge.</p>
+  <p class="hint" style="margin-top:12px">Beim Darüberfahren wird der Button Bordeaux. Der Kontur-Button füllt sich mit Rouge.</p>
 </div></section>
 
 <!-- Bausteine -->
@@ -161,7 +159,7 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
   <h3 class="sub">Ausbildung: Text und Scan nebeneinander, ohne Siegel oder Häkchen</h3>
   <div class="split stein demo"><p>[Pilates-Matwork-Ausbildung], [Institut, Stadt]</p><div class="ph p scan"><span>[Scan des Zertifikats]</span></div></div>
 
-  <h3 class="sub">Formular: Felder in Leinen, eckig, direkt auf Salbei</h3>
+  <h3 class="sub">Formular: Felder in Leinen, eckig, direkt auf Puder</h3>
   <div class="contact demo">
     <form onsubmit="return false" style="max-width:460px">
       <div><label for="d1">Name</label><input id="d1"></div>
@@ -184,13 +182,13 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
   <h2>Warmes Licht, ruhige Körper</h2>
   <div class="grid2">
     <div><h3>Bildbriefing</h3><ul>
-      <li>Fast einfarbig: Bordeaux, Rouge, Mauve, Puder und Leinen-Creme. Keine bunten oder kühlen Töne (kein Blau, Grün, Neon).</li><li>Warmes, gedämpftes Licht</li><li>Räume: Rundbögen, Leinenvorhänge, Papierlampen, Travertin, roter Marmor</li><li>Dinge: Matten, Bälle und Hanteln in Bordeaux oder Creme</li><li>Personen editorial: in Creme oder Bordeaux vor einfarbig dunkelrotem oder cremefarbenem Grund, ruhige Posen, Mattenpilates, keine Reformer</li><li>Details: Hände, Stoff, Rücken, Atem</li><li>Am liebsten Fotos von Anastasija selbst im Gym oder bei einem Event</li></ul></div>
+      <li>Fast einfarbig: Bordeaux, Rouge, Mauve, Puder und Leinen-Creme. Keine bunten oder kühlen Töne (kein Blau, Grün, Neon).</li><li>Warmes, gedämpftes Licht</li><li>Räume: Rundbögen, Leinenvorhänge, Papierlampen, Travertin, roter Marmor</li><li>Dinge: Matten, Bälle und Hanteln in Bordeaux oder Creme</li><li>Personen editorial: in Creme oder Bordeaux vor einfarbig dunkelrotem oder cremefarbenem Grund oder im dunklen Studio mit goldenem Licht, ruhige Posen</li><li>Details: Hände, Stoff, Rücken, Atem</li><li>Am liebsten Fotos von Anastasija selbst im Gym oder bei einem Event</li></ul></div>
     <div><h3>Platzhalter</h3><ul>
-      <li>Bis Fotos von Anastasija da sind, stehen freie Fotos von Pexels auf der Seite (kostenlos, ohne Namensnennung nutzbar). Ausgewählt nach Paulines Inspo-Bildern. Alle Fotos bekommen einen leichten warmen Filter (sepia 12 %, Sättigung 92 %), damit sie zusammenpassen.</li>
-      <li>Wo noch kein Foto ist, stehen Verläufe: Rotbraun (Standard), Salbei, Puder.</li>
-      <li>Hero: geteilt wie die „Rouge“-Vorlage. Links Rouge mit Leitsatz und einem Satz zum Angebot oben, unten links groß der Name in Leinen. Rechts ein warmes Foto (Person in Mauve vor Dunkelrot), nie hinter dem Namen. Kein Button, keine Bewegung. Portrait unter „Über mich“: Bogen, Hochformat 3:4. Bildreihe unter „Warum Pilates“: Bogen, Kreis, Rechteck. Danach ein Bildpaar über die volle Breite: links Person auf Rouge, rechts Creme, ohne Beschriftung.</li>
+      <li>Die Fotos von Anastasija bestimmen den Look: dunkles Studio, goldenes Licht, cremefarbene Kleidung, Holzboden. Dazu kommen freie Fotos von Pexels ohne Personen (Lampe, Stoff, Blumen). Es liegt kein Farbfilter darüber.</li>
+      <li>Wo noch kein Foto ist, stehen Verläufe: Rotbraun (Standard), Stein, Puder.</li>
+      <li>Hero: geteilt wie die „Rouge“-Vorlage. Links Rouge mit Leitsatz und einem Satz zum Angebot oben, unten links groß der Name in Leinen. Rechts ein warmes Foto (Anastasija im Studio), nie hinter dem Namen. Kein Button, keine Bewegung. Portrait unter „Über mich“: Bogen, Hochformat 3:4. Bildreihe unter „Warum Pilates“: Bogen, Kreis, Rechteck. Danach der Spruch vom Studiospiegel über die volle Breite: links Text auf Rouge, rechts das Foto.</li>
       <li>Zertifikat-Scans: Rechteck.</li>
-      <li>Keine Stockfotos mit Reformer, Studio-Spiegeln oder Neonlicht. Fotos liegen im Ordner img/.</li></ul></div>
+      <li>Keine Stockfotos mit anderen Personen, hellen weißen Studios oder Neonlicht. Fotos liegen im Ordner img/.</li></ul></div>
   </div>
 </div></section>
 
@@ -241,7 +239,7 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
 </div></section>
 
 <footer><div class="wrap"><div class="wm">Anastasija</div>
-  <div class="row"><span>Style Guide, Version 4, 23. Dezember 2026</span><span>Texte in [Klammern] sind Platzhalter</span><a href="../">Zur Website</a></div>
+  <div class="row"><span>Style Guide, Version 5, 23. Dezember 2026</span><span>Texte in [Klammern] sind Platzhalter</span><a href="../">Zur Website</a></div>
 </div></footer>
 </body>
 </html>

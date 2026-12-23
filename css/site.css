@@ -1,4 +1,4 @@
-:root{--rouge:#3A0F15;--bordeaux:#5E1A22;--mauve:#9B5D5A;--puder:#E9CFCA;--leinen:#F4F0EA;--stein:#DDD5CB;--salbei:#A8AB8F;--text:#2A0C10;--line:rgba(42,12,16,.25);--field:rgba(42,12,16,.35);--arch:999px 999px 0 0}
+:root{--rouge:#3A0F15;--bordeaux:#5E1A22;--mauve:#9B5D5A;--puder:#E9CFCA;--leinen:#F4F0EA;--stein:#DDD5CB;--text:#2A0C10;--line:rgba(42,12,16,.25);--field:rgba(42,12,16,.35);--arch:999px 999px 0 0}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:Jost,system-ui,sans-serif;font-weight:300;background:var(--leinen);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -22,22 +22,25 @@ nav .l,nav .r{display:flex;gap:26px}nav .r{justify-content:flex-end;align-items:
 nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacity:1}
 @media(max-width:900px){nav .l{display:none}nav{grid-template-columns:auto 1fr}nav .r a.t{display:none}}
 .btn{display:inline-block;padding:14px 30px;font:400 12px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:999px;border:1px solid var(--rouge);background:var(--rouge);color:var(--leinen);transition:all .25s;cursor:pointer}
-.btn:hover{background:var(--salbei);border-color:var(--salbei);color:var(--rouge)}
+.btn:hover{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--leinen)}
 .btn.o{background:transparent;color:var(--rouge)}.btn.o:hover{background:var(--rouge);border-color:var(--rouge);color:var(--leinen)}
-.btn.l{background:var(--leinen);color:var(--rouge);border-color:var(--leinen)}.btn.l:hover{background:var(--salbei);border-color:var(--salbei)}
+.btn.l{background:var(--leinen);color:var(--rouge);border-color:var(--leinen)}.btn.l:hover{background:var(--puder);border-color:var(--puder);color:var(--rouge)}
 /* photo slot */
 .ph{position:relative;overflow:hidden;background:linear-gradient(170deg,#C98F87,#8A4A48 55%,#4A141B);background-size:cover;background-position:center}
-.ph.s{background:linear-gradient(170deg,#C5C7AE,#A8AB8F 60%,#6E7258)}
+.ph.s{background:linear-gradient(170deg,#EFE8DF,#DDD5CB 60%,#B9A797)}
 .ph.p{background:linear-gradient(170deg,#F2DDD8,#D9B0A8 60%,#9B5D5A)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.12) saturate(.92)}
-.duo{display:grid;grid-template-columns:1fr 1fr}
-.duo .ph{min-height:min(78vh,680px)}
-.duo .ph:first-child{background:var(--rouge)}.duo .ph:last-child{background:var(--leinen)}
-@media(max-width:800px){.duo{grid-template-columns:1fr}.duo .ph{min-height:420px}}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* Spruch vom Studiospiegel: Text auf Rouge, Foto daneben */
+.spruch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:0;background:var(--rouge);color:var(--leinen)}
+.spruch .sp-t{display:flex;flex-direction:column;justify-content:center;gap:34px;padding:70px 5vw}
+.spruch blockquote{margin:0;font:300 clamp(30px,3.5vw,54px)/1.15 'Josefin Sans',sans-serif;text-transform:uppercase;letter-spacing:.04em;text-wrap:balance}
+.spruch .sp-t>p{max-width:400px}
+.spruch .ph{aspect-ratio:804/620}
+@media(max-width:800px){.spruch{grid-template-columns:1fr}.spruch .sp-t{padding:64px 22px;gap:24px}}
 .photos{display:grid;grid-template-columns:.95fr .75fr 1.3fr;gap:24px;margin-top:60px;align-items:end}
 .photos .ph:nth-child(1){aspect-ratio:4/5;border-radius:var(--arch)}
 .photos .ph:nth-child(2){aspect-ratio:1;border-radius:50%}
-.photos .ph:nth-child(3){aspect-ratio:3/2}
+.photos .ph:nth-child(3){aspect-ratio:3/2}.photos .ph:nth-child(3) img{object-position:50% 45%}
 @media(max-width:800px){.photos{grid-template-columns:1fr 1fr}.photos .ph:nth-child(3){grid-column:1/-1}}
 .ph span{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--leinen);text-align:center;width:84%;transition:opacity .2s}
 /* hero: Rouge links mit Leitsatz und Name, Foto rechts, keine Bewegung, kein Button */
@@ -47,7 +50,7 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .hero .tag h1{font-size:clamp(22px,2.6vw,32px);text-wrap:balance}
 .hero .tag p{margin-top:18px}
 .hero .wm{font-family:'Mrs Saint Delafield';font-size:min(11.8vw,220px);line-height:1;padding:.12em .14em 0;margin:0 -.14em;color:var(--leinen);white-space:nowrap}
-.hero .hr{position:relative;min-height:0}.hero .hr img{position:absolute;inset:0;object-position:60% 0}
+.hero .hr{position:relative;min-height:0}.hero .hr img{position:absolute;inset:0;object-position:50% 45%}
 .hero.wave .wm{animation:wv 1.6s ease-in-out infinite}
 @keyframes wv{50%{transform:translateY(-14px) rotate(-1.5deg)}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;height:auto}.hero .hl{min-height:72vh;gap:40px}.hero .wm{font-size:25vw}.hero .hr{height:70vh}}
@@ -73,7 +76,7 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .bwrap{position:relative;width:300px;height:300px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .bwrap:focus-visible{outline:1px solid var(--puder);outline-offset:6px}
 .bc{position:absolute;border-radius:50%;background:rgba(233,207,202,.28);width:190px;height:190px;transition:transform 4s ease-in-out}
-.bc.b2{background:rgba(233,207,202,.16)}.bc.b3{background:rgba(168,171,143,.2)}
+.bc.b2{background:rgba(233,207,202,.16)}.bc.b3{background:rgba(233,207,202,.09)}
 .bwrap.in .bc{transform:scale(1.56)}.bwrap.in .b2{transform:scale(1.36)}.bwrap.in .b3{transform:scale(1.18)}
 .btxt{position:relative;font:300 24px 'Josefin Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .bnum{position:relative;margin-top:10px;opacity:.75;min-height:1.6em}
@@ -85,7 +88,7 @@ textarea{min-height:130px;resize:vertical}
 label{display:block;margin-bottom:5px}
 form .btn{justify-self:start}
 /* contact */
-.contact{background:var(--salbei);color:var(--rouge)}
+.contact{background:var(--puder);color:var(--rouge)}
 footer{background:var(--rouge);color:var(--leinen);padding:70px 0 36px}
 footer .wm{font-family:'Mrs Saint Delafield';font-size:clamp(90px,16vw,200px);line-height:.8}
 footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:46px;font-size:15px}
