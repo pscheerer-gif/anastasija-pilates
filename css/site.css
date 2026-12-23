@@ -58,7 +58,16 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .split.top{align-items:start}
 .split .portrait{aspect-ratio:3/4;border-radius:var(--arch)}
-.split .scan{aspect-ratio:4/3}
+/* Zertifikate: immer nur eins sichtbar, Wechsel per Pfeil oder Wischen */
+.split>*{min-width:0}
+.cert-view{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cert-view::-webkit-scrollbar{display:none}
+.cert-view img{flex:0 0 100%;width:100%;height:auto;display:block;scroll-snap-align:start;scroll-snap-stop:always}
+.cert-view:focus-visible,.cert-nav button:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.cert-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;text-align:center}
+.cert-nav button{flex:none;width:48px;height:48px;padding:12px;border:0;background:none;color:var(--rouge);cursor:pointer}
+@media(hover:hover){.cert-nav button:hover{color:var(--mauve)}}
+.cert-nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2}
 @media(max-width:900px){.split{grid-template-columns:1fr;gap:36px}.split.top{gap:8px}}
 /* Angebot: große Namen, Text daneben, ohne Karten */
 .offers{margin:64px 0;display:grid;gap:44px}

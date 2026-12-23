@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Anastasija – Style Guide</title>
 <link rel="stylesheet" href="../css/fonts.css">
-<link rel="stylesheet" href="../css/site.css?v=9">
+<link rel="stylesheet" href="../css/site.css?v=11">
 <style>
 /* Farben, Schriften und Bausteine kommen aus css/site.css. Hier steht nur das Layout des Guides. */
 section{padding:80px 0}
@@ -53,6 +53,7 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
 .shapes .d{aspect-ratio:3/4;border:1px solid var(--rouge);border-radius:var(--arch);background:none}
 @media(max-width:800px){.shapes{grid-template-columns:1fr 1fr}}
 </style>
+<script src="../js/zertifikate.js" defer></script>
 </head>
 <body>
 
@@ -156,8 +157,18 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
   <h3 class="sub">Logos: einfarbig in Rouge, nebeneinander ohne Rahmen</h3>
   <div class="logos"><span>[Logo]</span><span>[Logo]</span><span>[Logo]</span></div>
 
-  <h3 class="sub">Ausbildung: Text und Scan nebeneinander, ohne Siegel oder Häkchen</h3>
-  <div class="split stein demo"><p>[Pilates-Matwork-Ausbildung], [Institut, Stadt]</p><div class="ph p scan"><span>[Scan des Zertifikats]</span></div></div>
+  <h3 class="sub">Ausbildung: Text neben einem Zertifikat, mit den Pfeilen oder per Wischen zum nächsten</h3>
+  <div class="split stein demo"><p>100 Stunden Pilates Matte und 30 Stunden Pilates Barre bei Neylasoul in Asperg.</p><div class="certs">
+    <div class="cert-view" tabindex="0" role="group" aria-label="Zertifikate">
+      <img src="../img/zertifikat-matte.jpg" width="1500" height="1054" alt="Zertifikat von Neylasoul für Anastasija Bargen: 100 Stunden Pilates Matten Ausbildung, Asperg, 20. Juni 2026" data-name="Pilates Matte, 100 Stunden">
+      <img src="../img/zertifikat-barre.jpg" width="1500" height="1054" alt="Zertifikat von Neylasoul für Anastasija Bargen: 30 Stunden Pilates Barre Ausbildung, Asperg, 7. Juni 2026" data-name="Pilates Barre, 30 Stunden">
+    </div>
+    <div class="cert-nav">
+      <button type="button" data-dir="-1" aria-label="Vorheriges Zertifikat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <p aria-live="polite">Pilates Matte, 100 Stunden</p>
+      <button type="button" data-dir="1" aria-label="Nächstes Zertifikat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </div></div>
 
   <h3 class="sub">Formular: Felder in Leinen, eckig, direkt auf Puder</h3>
   <div class="contact demo">
@@ -188,7 +199,7 @@ th{font:400 11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity
       <li>Die Fotos von Anastasija bestimmen den Look: dunkles Studio, goldenes Licht, cremefarbene Kleidung, Holzboden. Dazu kommen freie Fotos von Pexels ohne Personen (Lampe, Stoff, Blumen). Es liegt kein Farbfilter darüber.</li>
       <li>Wo noch kein Foto ist, stehen Verläufe: Rotbraun (Standard), Stein, Puder.</li>
       <li>Hero: geteilt wie die „Rouge“-Vorlage. Links Rouge mit Leitsatz und einem Satz zum Angebot oben, unten links groß der Name in Leinen. Rechts ein warmes Foto (Anastasija im Studio), nie hinter dem Namen. Kein Button, keine Bewegung. Portrait unter „Über mich“: Bogen, Hochformat 3:4. Bildreihe unter „Warum Pilates“: Bogen, Kreis, Rechteck. Danach über die volle Breite: links ein deutscher Satz auf Rouge, rechts das Foto vor dem Studiospiegel.</li>
-      <li>Zertifikat-Scans: Rechteck.</li>
+      <li>Zertifikat-Scans: Rechteck, in Originalfarben, immer nur eins sichtbar.</li>
       <li>Keine Stockfotos mit anderen Personen, hellen weißen Studios oder Neonlicht. Fotos liegen im Ordner img/.</li></ul></div>
   </div>
 </div></section>
