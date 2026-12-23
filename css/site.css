@@ -58,6 +58,9 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .split.top{align-items:start}
 .split .portrait{aspect-ratio:3/4;border-radius:var(--arch);width:100%;max-width:340px;justify-self:center}
+/* Über mich: Foto steht auch auf schmalen Bildschirmen neben dem Text, am Handy neben der Überschrift */
+@media(max-width:900px){#ueber .split{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+@media(max-width:640px){#ueber .split{grid-template-columns:min(140px,34vw) minmax(0,1fr);gap:18px}#ueber .prose{display:contents}#ueber h2{margin:0}#ueber h2 .name{display:block;font-size:min(1.6em,13vw);line-height:1}#ueber .prose p{grid-column:1/-1;margin:0}}
 /* Zertifikate: immer nur eins sichtbar, Wechsel per Pfeil oder Wischen */
 .split>*{min-width:0}
 .split .certs{width:100%;max-width:420px;justify-self:center}
@@ -68,7 +71,7 @@ nav a.t{text-decoration:none;opacity:.75;white-space:nowrap}nav a.t:hover{opacit
 .cert-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;text-align:center}
 .cert-nav button{flex:none;width:48px;height:48px;padding:12px;border:0;background:none;color:var(--rouge);cursor:pointer}
 @media(hover:hover){.cert-nav button:hover{color:var(--mauve)}}
-@media(max-width:900px){.split .portrait{max-width:230px}.split .certs{max-width:300px}.cert-nav{gap:0}.cert-nav p{white-space:nowrap}}
+@media(max-width:900px){.split .certs{max-width:300px}.cert-nav{gap:0}.cert-nav p{white-space:nowrap}}
 .cert-nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2}
 @media(max-width:900px){.split{grid-template-columns:1fr;gap:36px}.split.top{gap:8px}}
 /* Angebot: große Namen, Text daneben, ohne Karten */
