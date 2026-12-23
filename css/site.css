@@ -87,6 +87,10 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--rouge);outline-o
 textarea{min-height:130px;resize:vertical}
 label{display:block;margin-bottom:5px}
 form .btn{justify-self:start}
+form .btn:disabled{opacity:.6;cursor:default}
+form .hp{display:none}
+.fhint{font-size:15px}
+.fstatus:empty{display:none}
 /* contact */
 .contact{background:var(--puder);color:var(--rouge)}
 footer{background:var(--rouge);color:var(--leinen);padding:70px 0 36px}

@@ -10,7 +10,7 @@
 <meta name="description" content="Mattenpilates für Gyms, Firmen und Events in Stuttgart und Umgebung.">
 <title>Anastasija – Pilates in Stuttgart</title>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=10">
 <script src="js/stats.js" defer></script>
 </head>
 <body>
@@ -95,11 +95,18 @@
 
 <section class="contact" id="anfrage"><div class="wrap split top">
   <div><h2>Eine Stunde bei euch?</h2><p class="in">Schreibt mir kurz, was ihr plant, dann melde ich mich.</p></div>
-  <form id="cf">
-    <div><label for="cn">Name</label><input id="cn" autocomplete="name" required></div>
-    <div><label for="ca">Wer seid ihr?</label><select id="ca"><option>Gym</option><option>Firma</option><option>Event</option><option>Sonstiges</option></select></div>
-    <div><label for="cm">Was plant ihr?</label><textarea id="cm" placeholder="Ort, Wunschtermin, Gruppengröße"></textarea></div>
+  <form id="cf" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="e391ef38-56cf-4d1e-9d91-1f5a066fd415">
+    <input type="hidden" name="subject" value="Neue Anfrage über die Website">
+    <input type="hidden" name="from_name" value="Website Anastasija">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><label for="cn">Name</label><input id="cn" name="name" autocomplete="name" required></div>
+    <div><label for="ce">E-Mail</label><input id="ce" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="ca">Wer seid ihr?</label><select id="ca" name="Anfrage von"><option>Gym</option><option>Firma</option><option>Event</option><option>Sonstiges</option></select></div>
+    <div><label for="cm">Was plant ihr?</label><textarea id="cm" name="Nachricht" placeholder="Ort, Wunschtermin, Gruppengröße"></textarea></div>
+    <p class="fhint">Eure Angaben gehen über den Dienst Web3Forms per E-Mail an mich. Mehr dazu unter <a href="datenschutz/#anfrageformular">Datenschutz</a>.</p>
     <button class="btn" type="submit">Anfrage senden</button>
+    <p class="fstatus" id="cs" role="status"></p>
   </form>
 </div></section>
 
@@ -129,7 +136,15 @@ bw.addEventListener('click',toggleB);
 bw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleB()}});
 // Anfragen-Links waehlen die passende Option im Formular vor
 document.querySelectorAll('[data-typ]').forEach(l=>l.addEventListener('click',()=>{$('#ca').value=l.dataset.typ;setTimeout(()=>$('#cn').focus({preventScroll:true}),600)}));
-$('#cf').addEventListener('submit',e=>{e.preventDefault();toast('Das Formular ist noch nicht angeschlossen.')});
+// Anfrage ueber Web3Forms verschicken; der Access Key ist oeffentlich und darf im Code stehen
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();
+ const f=e.target,b=$('button',f),s=$('#cs');if(b.disabled)return;
+ b.disabled=true;b.textContent='Wird gesendet';s.textContent='';
+ try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),d=await r.json();
+  if(!r.ok||!d.success)throw new Error(d.message||r.status);
+  f.reset();s.textContent='Danke, eure Anfrage ist da. Ich melde mich.'}
+ catch(err){console.error('Anfrage nicht gesendet:',err);s.textContent='Das hat nicht geklappt. Eure Angaben stehen noch im Formular, bitte versucht es gleich noch einmal.'}
+ b.disabled=false;b.textContent='Anfrage senden'});
 // eggs
 function rain(){for(let i=0;i<40;i++){const c=document.createElement('div');c.className='conf';const s=10+Math.random()*40;c.style.cssText+=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),6000)}}
 let lc=0,lt=0;$('#logo').addEventListener('click',e=>{const n=Date.now();lc=n-lt<900?lc+1:1;lt=n;if(lc>=5){e.preventDefault();lc=0;rain();toast('Ein Ring für jeden Atemzug.')}});
